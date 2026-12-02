@@ -1,0 +1,1946 @@
+[
+  {
+    "id": "L10-01",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What are the input, hidden state, and output of an RNN?",
+    "answer": "The input is the new observation. The hidden state is the updated summary of the past; an output prediction is computed from that state. In $h_t=f(W_xx_t+W_hh_{t-1}+b)$, the same update rule is reused at each step.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-02",
+    "lecture": 10,
+    "type": "Draw",
+    "question": "Draw one recurrent unit in rolled form and the same RNN unrolled for three time steps.",
+    "answer": "Rolled: one recurrent unit with a loop carrying its previous state. Unrolled: three copies of that computation connected left to right. These are three uses of the same weights, not three separately learned networks.",
+    "source": "Lecture 10",
+    "practice": [],
+    "diagram": "L10-02",
+    "steps": [
+      "Rolled: one recurrent unit with a loop carrying its previous state.",
+      "Unrolled: three copies of that computation connected left to right. These are three uses of the same weights, not three separately learned networks."
+    ]
+  },
+  {
+    "id": "L10-03",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "What does it mean for an RNN to have tied weights across time?",
+    "answer": "Each time step uses the same parameter matrices. The activations differ because the inputs and previous states differ, but the learned rule is shared.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-04",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "If sequence length doubles, what happens to parameter count and the number of recurrent updates?",
+    "answer": "The number of learned parameters stays fixed. The number of recurrent updates doubles because the shared rule is applied twice as many times.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Compare the same RNN on 10 tokens versus 20 tokens. Input and hidden widths do not change.",
+    "hint": "Count how many times the shared rule runs, not how many times new weights are learned.",
+    "steps": [
+      "The number of learned parameters stays fixed.",
+      "The number of recurrent updates doubles because the shared rule is applied twice as many times."
+    ]
+  },
+  {
+    "id": "L10-05",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Given a small input width and hidden width, count the input, recurrent, and bias parameters; state the matrix convention.",
+    "answer": "With column vectors, $W_x$ is $5\\times3$, $W_h$ is $5\\times5$, and $b$ contains 5 entries. Total: $15+25+5=45$ parameters. This excludes a separate output layer.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "An RNN uses column vectors, input width 3, hidden width 5, and one hidden bias. Exclude the output layer.",
+    "hint": "Find the input-to-hidden matrix, hidden-to-hidden matrix, and bias sizes.",
+    "steps": [
+      "With column vectors, $W_x$ is $5\\times3$, $W_h$ is $5\\times5$, and $b$ contains 5 entries.",
+      "Total: $15+25+5=45$ parameters. This excludes a separate output layer."
+    ]
+  },
+  {
+    "id": "L10-06",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Evaluate three steps of a supplied scalar recurrence.",
+    "answer": "$h_1=2$, $h_2=2$, and $h_3=0$. At each step, first multiply the previous state by 0.5, then add the current input.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Let h₀=0 and hₜ=0.5hₜ₋₁+xₜ. Inputs are 2, 1, −1.",
+    "hint": "Use the state you just calculated as the next step’s previous state.",
+    "steps": [
+      "$h_1=2$, $h_2=2$, and $h_3=0$.",
+      "At each step, first multiply the previous state by 0.5, then add the current input."
+    ]
+  },
+  {
+    "id": "L10-07",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "What information is the hidden state intended to retain about earlier inputs?",
+    "answer": "It is a learned summary of information useful for later predictions. It can combine information from many past inputs, but it need not retain every input exactly.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-08",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What does autoregressive generation mean, and what is the available prefix?",
+    "answer": "Predict one next element using only the elements already available. The prefix is the prompt plus everything generated so far; future elements cannot be used.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-09",
+    "lecture": 10,
+    "type": "Apply",
+    "question": "For a short target sentence, show the next decoder input under teacher forcing and under feeding back a generated token.",
+    "answer": "After predicting the first target word, teacher forcing supplies the true first word as the next input. Feedback generation instead supplies the model's chosen word, even if it is wrong.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Target: “the cat sleeps”. At the first step the model chooses “a” instead of “the”.",
+    "hint": "Compare the true first token with the predicted first token.",
+    "steps": [
+      "After predicting the first target word, teacher forcing supplies the true first word as the next input.",
+      "Feedback generation instead supplies the model's chosen word, even if it is wrong."
+    ]
+  },
+  {
+    "id": "L10-10",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why can teacher forcing make training easier and permit recurrent training even when generated token choices are discrete?",
+    "answer": "The correct previous tokens provide a stable training context. The model can learn from prediction losses without differentiating through a sampled discrete token choice. Recurrent hidden states still depend sequentially on earlier hidden states.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-11",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why might a teacher-forced model struggle to recover from its own generation mistakes?",
+    "answer": "It trains on correct prefixes but encounters imperfect prefixes when generating. It may therefore have little practice continuing from its own mistakes; this mismatch is often called exposure bias.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-12",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why can mistakes also accumulate when a model feeds back its own predictions?",
+    "answer": "A wrong token changes the next input, which can cause another wrong token and further drift. Feeding back predictions exposes the model to its own context, but does not guarantee recovery.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-13",
+    "lecture": 10,
+    "type": "Draw",
+    "question": "Draw an encoder–decoder translation model; show the source end token and the start of target decoding.",
+    "answer": "The encoder reads the source through its end token. Its final state initializes or informs a decoder, which begins from a start token and predicts target tokens until a target end token. The two sequences may have different lengths.",
+    "source": "Lecture 10",
+    "practice": [],
+    "diagram": "L10-13",
+    "steps": [
+      "The encoder reads the source through its end token.",
+      "Its final state initializes or informs a decoder, which begins from a start token and predicts target tokens until a target end token. The two sequences may have different lengths."
+    ]
+  },
+  {
+    "id": "L10-14",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why can source and target sentences require different lengths and word orders?",
+    "answer": "Translation is not a position-by-position copy. Languages can put the same idea in a different word order and can use different numbers of words.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-15",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "What does backpropagation through time mean at a conceptual level?",
+    "answer": "Unroll the recurrent computation across time and propagate the training error backward through that computation. Shared weights receive contributions from each use. It is ordinary backpropagation applied to the unrolled network.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-16",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What is detached at a truncated-BPTT boundary, and what state can still be carried forward?",
+    "answer": "Carry the numerical hidden state into the next segment, but detach its connection to earlier computations. Later losses cannot send gradients across that detached boundary.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-17",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "How does truncated BPTT reduce memory, and what long-range learning does it sacrifice?",
+    "answer": "Only a shorter segment's activations must be retained for its backward pass. The tradeoff is that later losses cannot teach earlier computations through the cut, even though the carried state can still contain earlier information.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-18",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why does truncation not guarantee that gradients cannot vanish or explode?",
+    "answer": "It shortens the chain of gradient multiplications, but even a shorter chain can shrink or grow too much. It is primarily a limit on gradient history, not a complete stability solution.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-19",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What are vanishing and exploding gradients, and how does each affect learning?",
+    "answer": "Vanishing gradients become too small to teach earlier steps effectively. Exploding gradients become too large, potentially causing unstable parameter updates. Repeated multiplication along recurrent paths can cause either.",
+    "source": "Lecture 10 · Practice 2a",
+    "practice": [
+      "2a"
+    ]
+  },
+  {
+    "id": "L10-20",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Use the supplied scaled-tanh gradient formula at zero input for five states and two values of lambda.",
+    "answer": "At zero input every hidden state is zero, so each supplied $\\tanh'(0)$ factor is 1. The product is $(2\\lambda)^4$. For $\\lambda=1/4$ it is $(1/2)^4=1/16$; for $\\lambda=2$ it is $4^4=256$.",
+    "source": "Lecture 10 · Practice 2b",
+    "practice": [
+      "2b"
+    ],
+    "setup": "Five hidden states, zero input, and $\\lambda>0$. Given $\\frac{\\partial h_5}{\\partial h_1}=\\prod_{t=1}^{4}2\\lambda\\tanh\\prime(\\lambda z_{t+1})$. All states are zero and $\\tanh\\prime(0)=1$. Evaluate $\\lambda=1/4$ and $\\lambda=2$.",
+    "hint": "There are four identical factors after substituting the zero-input derivative.",
+    "steps": [
+      "At zero input every hidden state is zero, so each supplied $\\tanh'(0)$ factor is 1.",
+      "The product is $(2\\lambda)^4$. For $\\lambda=1/4$ it is $(1/2)^4=1/16$; for $\\lambda=2$ it is $4^4=256$."
+    ]
+  },
+  {
+    "id": "L10-21",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Extend the supplied zero-input gradient product to T states; find the boundary between shrinking and growing.",
+    "answer": "There are $T-1$ recurrent transitions, giving $(2\\lambda)^{T-1}$. With positive $\\lambda$, the boundary is $\\lambda=1/2$: smaller values shrink and larger values grow at this zero-input operating point.",
+    "source": "Lecture 10 · Practice 2c",
+    "practice": [
+      "2c"
+    ],
+    "setup": "At zero input, every recurrent derivative factor is 2λ. There are T states and λ>0.",
+    "hint": "Count transitions between the first and final states, then compare the repeated factor with 1.",
+    "steps": [
+      "There are $T-1$ recurrent transitions, giving $(2\\lambda)^{T-1}$.",
+      "With positive $\\lambda$, the boundary is $\\lambda=1/2$: smaller values shrink and larger values grow at this zero-input operating point."
+    ]
+  },
+  {
+    "id": "L10-22",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What does a derivative or Jacobian measure in the supplied scalar RNN problem? Why are there T−1 recurrent factors?",
+    "answer": "It measures how a small change in one state affects a later state. Moving from state 1 to state $T$ crosses $T-1$ transitions, so the chain rule multiplies $T-1$ factors. In this scalar example the Jacobian is just one derivative.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Consider how a small change in hidden state $h_1$ affects $h_T$. The scalar derivative $\\partial h_T/\\partial h_1$ is found by multiplying one local derivative per recurrent transition."
+  },
+  {
+    "id": "L10-23",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Clip a supplied gradient vector to a supplied norm threshold, preserving its direction.",
+    "answer": "The norm is $\\sqrt{6^2+8^2}=10$. Multiply the whole vector by $5/10$, giving $(3,4)$. Scaling all entries together preserves its direction.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Gradient g=(6,8). Cap its Euclidean norm at 5.",
+    "hint": "Find the norm, then scale every coordinate by threshold/norm if needed.",
+    "steps": [
+      "The norm is $\\sqrt{6^2+8^2}=10$.",
+      "Multiply the whole vector by $5/10$, giving $(3,4)$. Scaling all entries together preserves its direction."
+    ]
+  },
+  {
+    "id": "L10-24",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "What does clipping address, what does it not fix, and why can clipping reduce an update's size?",
+    "answer": "Clipping caps large gradient norms, helping with exploding updates. It does not make tiny gradients larger. A clipped gradient produces a smaller gradient-descent step than the original large gradient would.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-25",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "How do the LSTM cell state and hidden state differ?",
+    "answer": "The cell state is the main memory carried through the LSTM. The hidden state is the exposed output used for predictions and other computations. The output gate controls how much cell information is exposed.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-26",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "What do the forget, input, and output gates each control?",
+    "answer": "The forget gate scales old cell memory. The input gate controls the new candidate information written into it. The output gate controls how much of the resulting cell memory appears in the hidden output.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-27",
+    "lecture": 10,
+    "type": "Apply",
+    "question": "Interpret forget/input gate settings (1,0), (0,1), (0,0), and (1,1), given a candidate memory update.",
+    "answer": "$(1,0)$ keeps old memory; $(0,1)$ replaces it with the candidate; $(0,0)$ clears it; $(1,1)$ adds the candidate to the old memory. These describe the cell update $c_t=f_tc_{t-1}+i_t\\tilde c_t$ for the stated limiting cases.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "Use $c_t=f c_{t-1}+i\\tilde c_t$. Interpret forget/input pairs $(1,0)$, $(0,1)$, $(0,0)$, and $(1,1)$.",
+    "hint": "Zero blocks a term; one keeps it unchanged.",
+    "steps": [
+      "$(1,0)$ keeps old memory; $(0,1)$ replaces it with the candidate; $(0,0)$ clears it; $(1,1)$ adds the candidate to the old memory.",
+      "These describe the cell update $c_t=f_tc_{t-1}+i_t\\tilde c_t$ for the stated limiting cases."
+    ]
+  },
+  {
+    "id": "L10-28",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Are LSTM gates literally binary during ordinary training? What do the binary limiting cases help explain?",
+    "answer": "Ordinary sigmoid gates take continuous values between 0 and 1. Thinking about 0 and 1 makes their roles clear: fully block versus fully allow. They are learned, input-dependent controls, not normally hard binary switches.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-29",
+    "lecture": 10,
+    "type": "Apply",
+    "question": "How can an LSTM retain cell memory while hiding it from the current hidden output?",
+    "answer": "Set the forget gate near 1, the input gate near 0, and the output gate near 0. The cell memory persists into the next step while little of it is exposed in the current hidden output.",
+    "source": "Lecture 10",
+    "practice": [],
+    "steps": [
+      "Set the forget gate near 1, the input gate near 0, and the output gate near 0.",
+      "The cell memory persists into the next step while little of it is exposed in the current hidden output."
+    ]
+  },
+  {
+    "id": "L10-30",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "Why does the additive cell-state path make long-range learning easier than repeatedly transforming a vanilla RNN state?",
+    "answer": "The cell has a more direct additive memory path. With a forget gate near 1, information and gradients can pass along that path without repeatedly being compressed by a full nonlinear recurrent transformation. This helps, but does not guarantee every gradient is stable.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-31",
+    "lecture": 10,
+    "type": "Recall",
+    "question": "How does a GRU simplify an LSTM's states and gates?",
+    "answer": "A GRU uses one main state rather than separate cell and hidden states. It has an update gate and a reset gate instead of the LSTM's three named gates.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-32",
+    "lecture": 10,
+    "type": "Explain",
+    "question": "How does the GRU update gate couple retaining old information with writing new information?",
+    "answer": "The update gate trades off old state and candidate state using complementary weights. More weight on keeping one means less weight on writing the other. Conventions differ on whether the gate symbol names the keep or write fraction.",
+    "source": "Lecture 10",
+    "practice": []
+  },
+  {
+    "id": "L10-33",
+    "lecture": 10,
+    "type": "Apply",
+    "question": "For y=F(x)+x, evaluate the output when F(x)=0; explain the more direct gradient route and why branch gradients add.",
+    "answer": "If $F(x)=0$, then $y=x$. The identity branch gives a direct route through the block. Backpropagation adds the contributions from the identity branch and the $F$ branch because both affect the same input.",
+    "source": "Lecture 10",
+    "practice": [],
+    "steps": [
+      "If $F(x)=0$, then $y=x$.",
+      "The identity branch gives a direct route through the block. Backpropagation adds the contributions from the identity branch and the $F$ branch because both affect the same input."
+    ]
+  },
+  {
+    "id": "L10-34",
+    "lecture": 10,
+    "type": "Draw",
+    "question": "Draw a bidirectional RNN and show how its two hidden states are concatenated.",
+    "answer": "One recurrence reads left to right; another reads right to left. At each token, concatenate the two states. Each direction has its own weights and its own sequential chain.",
+    "source": "Lecture 10",
+    "practice": [],
+    "diagram": "L10-34",
+    "steps": [
+      "One recurrence reads left to right; another reads right to left.",
+      "At each token, concatenate the two states. Each direction has its own weights and its own sequential chain."
+    ]
+  },
+  {
+    "id": "L10-35",
+    "lecture": 10,
+    "type": "Calculate",
+    "question": "Find the combined representation width from supplied forward and backward widths.",
+    "answer": "Concatenation joins the coordinates: $12+12=24$. It does not add the two vectors element by element.",
+    "source": "Lecture 10",
+    "practice": [],
+    "setup": "A bidirectional RNN has hidden width 12 in each direction.",
+    "hint": "Concatenation joins coordinates rather than adding corresponding entries.",
+    "steps": [
+      "Concatenation joins the coordinates: $12+12=24$.",
+      "It does not add the two vectors element by element."
+    ]
+  },
+  {
+    "id": "L10-36",
+    "lecture": 10,
+    "type": "Apply",
+    "question": "Use an ambiguous word in a sentence to explain when right-hand context helps, and why it is unavailable for ordinary next-token generation.",
+    "answer": "In 'The bat flew from the cave', the later words help identify the meaning of 'bat'. A bidirectional encoder can read them because the complete input is available. A next-token generator cannot read target tokens it has not produced yet.",
+    "source": "Lecture 10",
+    "practice": [],
+    "steps": [
+      "In 'The bat flew from the cave', the later words help identify the meaning of 'bat'.",
+      "A bidirectional encoder can read them because the complete input is available. A next-token generator cannot read target tokens it has not produced yet."
+    ]
+  },
+  {
+    "id": "L11-01",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "Why can a single final encoder vector lose important information about a long source sentence?",
+    "answer": "A fixed-size summary must preserve many details as the sentence grows. Some useful details can be lost. Attention lets the decoder consult the source's separate token representations at each output step.",
+    "source": "Lecture 11 · Practice 3b",
+    "practice": [
+      "3b"
+    ]
+  },
+  {
+    "id": "L11-02",
+    "lecture": 11,
+    "type": "Draw",
+    "question": "Draw attention-based RNN translation: source annotations, decoder state, attention context, and next-token prediction.",
+    "answer": "The encoder creates an annotation for each source position. At each decoder step, its current state supplies a query, attention combines source annotations into a context vector, and the decoder uses that context to predict a target token.",
+    "source": "Lecture 11",
+    "practice": [],
+    "diagram": "L11-02",
+    "steps": [
+      "The encoder creates an annotation for each source position.",
+      "At each decoder step, its current state supplies a query, attention combines source annotations into a context vector, and the decoder uses that context to predict a target token."
+    ]
+  },
+  {
+    "id": "L11-03",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "Why is an attention-based RNN translator not automatically a Transformer?",
+    "answer": "Its encoder or decoder still uses recurrent state updates. Adding attention gives it retrieval from source positions; a Transformer instead builds its sequence processing around attention and feed-forward layers without that RNN recurrence.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-04",
+    "lecture": 11,
+    "type": "Recall",
+    "question": "What is a source annotation, and how is it different from an attention weight?",
+    "answer": "An annotation is a vector representing a source position and its context. An attention weight is a scalar describing how strongly that position contributes to one particular retrieved context.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-05",
+    "lecture": 11,
+    "type": "Recall",
+    "question": "Explain query, key, and value using a simple information-retrieval example.",
+    "answer": "A query describes what is being sought; keys describe what can be matched; values contain the information to retrieve. Like looking for a book, the query is the request, keys are searchable descriptions, and values are the content returned.",
+    "source": "Lecture 11 · Practice 3a",
+    "practice": [
+      "3a"
+    ]
+  },
+  {
+    "id": "L11-06",
+    "lecture": 11,
+    "type": "Recall",
+    "question": "What are the three stages: score, normalize, and weighted sum?",
+    "answer": "First compare the query with each key to get scores. Next normalize scores into attention weights. Finally sum the value vectors weighted by those weights to obtain a context vector.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-07",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "Why do softmax attention weights sum to one, and what does a larger weight mean?",
+    "answer": "Softmax divides each exponentiated score by their total, so the weights sum to 1. A larger weight means that value contributes more strongly to this context; it is not a label saying the value is correct.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-08",
+    "lecture": 11,
+    "type": "Calculate",
+    "question": "Given two scores, calculate or compare their softmax weights.",
+    "answer": "The exponentiated scores are 1 and 3. Dividing by their total 4 gives weights $1/4$ and $3/4$.",
+    "source": "Lecture 11",
+    "practice": [],
+    "setup": "Two attention scores are 0 and ln(3). Compute the softmax weights.",
+    "hint": "Exponentiate each score, then divide each result by their sum.",
+    "steps": [
+      "The exponentiated scores are 1 and 3.",
+      "Dividing by their total 4 gives weights $1/4$ and $3/4$."
+    ]
+  },
+  {
+    "id": "L11-09",
+    "lecture": 11,
+    "type": "Calculate",
+    "question": "Given attention weights and two small value vectors, compute the context vector.",
+    "answer": "Compute $0.25(2,0)+0.75(0,4)=(0.5,3)$. Multiply each value by its weight, then add matching coordinates.",
+    "source": "Lecture 11",
+    "practice": [],
+    "setup": "Values are (2,0) and (0,4). Their attention weights are 0.25 and 0.75.",
+    "hint": "Multiply each vector by its weight before adding.",
+    "steps": [
+      "Compute $0.25(2,0)+0.75(0,4)=(0.5,3)$.",
+      "Multiply each value by its weight, then add matching coordinates."
+    ]
+  },
+  {
+    "id": "L11-10",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "If two scores are equal, what follows about their weights? What if all scores are equal?",
+    "answer": "Equal scores receive equal softmax weights. If all $S$ scores are equal, each weight is $1/S$, regardless of the common score's value.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-11",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "Why is the context a mean of the values when all attention scores are equal?",
+    "answer": "The context is the weighted sum of values, with every weight $1/S$. That is their arithmetic mean. It is not the mean of the scores.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-12",
+    "lecture": 11,
+    "type": "Apply",
+    "question": "Distinguish the effects of adding the same constant to every score and multiplying all scores by a positive factor.",
+    "answer": "Adding a common constant leaves softmax unchanged because the common exponential factor cancels. Multiplying unequal scores by a factor greater than 1 makes their differences larger and the distribution more concentrated; a factor between 0 and 1 softens it.",
+    "source": "Lecture 11",
+    "practice": [],
+    "steps": [
+      "Adding a common constant leaves softmax unchanged because the common exponential factor cancels.",
+      "Multiplying unequal scores by a factor greater than 1 makes their differences larger and the distribution more concentrated; a factor between 0 and 1 softens it."
+    ]
+  },
+  {
+    "id": "L11-13",
+    "lecture": 11,
+    "type": "Calculate",
+    "question": "Using an explicitly stated column-vector convention, label the shapes of the query, keys, values, scores, and context.",
+    "answer": "$q:4\\times1$, $K:4\\times5$, $V:6\\times5$. Scores $K^Tq$ and weights are $5\\times1$; context $V\\alpha$ is $6\\times1$. Each key/value position is a column in this convention.",
+    "source": "Lecture 11",
+    "practice": [],
+    "setup": "Column-vector convention: 5 source positions, key width 4, value width 6. One query.",
+    "hint": "Columns index source positions, not vector coordinates.",
+    "steps": [
+      "$q:4\\times1$, $K:4\\times5$, $V:6\\times5$.",
+      "Scores $K^Tq$ and weights are $5\\times1$; context $V\\alpha$ is $6\\times1$. Each key/value position is a column in this convention."
+    ]
+  },
+  {
+    "id": "L11-14",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "Why can a different decoder query retrieve a different summary from the same source annotations?",
+    "answer": "The query changes its similarity scores against the keys. New weights then select a different combination of the same values, so retrieval depends on the current prediction need.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-15",
+    "lecture": 11,
+    "type": "Explain",
+    "question": "How does query-based attention differ from averaging the source representations once?",
+    "answer": "A fixed average gives the same summary regardless of what the decoder needs. Attention changes the weights using the current query, so a verb prediction and a noun prediction can retrieve different information.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-16",
+    "lecture": 11,
+    "type": "Apply",
+    "question": "Trace which source annotations can influence one translated word and explain why attention helps with reordered translations.",
+    "answer": "A target word can use a context drawn from any permitted source annotation, not only the matching position. This helps when the word it translates appears elsewhere in the source order.",
+    "source": "Lecture 11 · Practice 3b",
+    "practice": [
+      "3b"
+    ],
+    "steps": [
+      "A target word can use a context drawn from any permitted source annotation, not only the matching position.",
+      "This helps when the word it translates appears elsewhere in the source order."
+    ]
+  },
+  {
+    "id": "L11-17",
+    "lecture": 11,
+    "type": "Recall",
+    "question": "What does an attention alignment heatmap show? Why is a large weight not a complete causal explanation?",
+    "answer": "It shows attention weights between queries and source positions. A large weight indicates a strong contribution to that attention mixture, but other layers and pathways also affect the answer; the heatmap alone is not a complete causal explanation.",
+    "source": "Lecture 11",
+    "practice": []
+  },
+  {
+    "id": "L11-18",
+    "lecture": 11,
+    "type": "Apply",
+    "question": "How can the same query/key/value idea retrieve information from image regions for captioning?",
+    "answer": "Use image-region representations as keys and values, and the current caption decoder state as a query. The retrieved context can emphasize the region relevant to the next word.",
+    "source": "Lecture 11",
+    "practice": [],
+    "steps": [
+      "Use image-region representations as keys and values, and the current caption decoder state as a query.",
+      "The retrieved context can emphasize the region relevant to the next word."
+    ]
+  },
+  {
+    "id": "L12-01",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "What does scaled dot-product attention compute, and what does each symbol in its supplied formula mean?",
+    "answer": "$\\operatorname{softmax}(QK^T/\\sqrt{d_k})V$ compares queries with keys, scales and normalizes the scores, then mixes the values. $d_k$ is the number of coordinates in each key/query vector. Softmax is applied across permitted keys for each query.",
+    "source": "Lecture 12 · Practice 3a",
+    "practice": [
+      "3a"
+    ],
+    "setup": "The supplied formula is $\\operatorname{softmax}(QK^T/\\sqrt{d_k})V$. Assume one row per query/key/value vector."
+  },
+  {
+    "id": "L12-02",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why divide dot-product scores by the square root of key width?",
+    "answer": "Large key widths can make dot-product scores large in magnitude, making softmax overly concentrated and gradients less useful. Dividing by $\\sqrt{d_k}$ helps control this scale.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-03",
+    "lecture": 12,
+    "type": "Calculate",
+    "question": "With a row-per-token convention, determine Q, K, V, score, weight, and output shapes for supplied sequence lengths and widths.",
+    "answer": "$Q:3\\times4$, $K:5\\times4$, $V:5\\times6$. Scores and weights are $3\\times5$; the result is $3\\times6$. Each of the three queries retrieves one 6-coordinate vector.",
+    "source": "Lecture 12",
+    "practice": [],
+    "setup": "Row-vector convention: 3 queries of width 4, 5 keys of width 4, and 5 values of width 6.",
+    "hint": "The score matrix has one row per query and one column per key.",
+    "steps": [
+      "$Q:3\\times4$, $K:5\\times4$, $V:5\\times6$.",
+      "Scores and weights are $3\\times5$; the result is $3\\times6$. Each of the three queries retrieves one 6-coordinate vector."
+    ]
+  },
+  {
+    "id": "L12-04",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "What distinguishes self-attention from cross-attention?",
+    "answer": "Self-attention obtains queries, keys, and values from the same sequence. Cross-attention obtains queries from one sequence and keys/values from another.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-05",
+    "lecture": 12,
+    "type": "Apply",
+    "question": "For a source sentence and a shifted target sentence, identify the sequences supplying Q, K, and V in encoder self-attention, decoder self-attention, and cross-attention.",
+    "answer": "Encoder self-attention uses source representations for all three. Decoder self-attention uses shifted target representations for all three, with a causal mask. Cross-attention uses decoder queries and encoder source keys/values.",
+    "source": "Lecture 12",
+    "practice": [],
+    "setup": "Source “cats sleep”; shifted decoder input “<start> les chats”, predicting “les chats dorment”.",
+    "hint": "Name the source sequence and target-side sequence before assigning Q/K/V.",
+    "steps": [
+      "Encoder self-attention uses source representations for all three.",
+      "Decoder self-attention uses shifted target representations for all three, with a causal mask. Cross-attention uses decoder queries and encoder source keys/values."
+    ]
+  },
+  {
+    "id": "L12-06",
+    "lecture": 12,
+    "type": "Draw",
+    "question": "Draw a Transformer encoder block and label self-attention, feed-forward network, and residual connections.",
+    "answer": "An encoder block contains self-attention followed by a position-wise feed-forward network. Each sublayer has a residual connection, and normalization is also part of the block. The encoder can use both earlier and later source positions.",
+    "source": "Lecture 12",
+    "practice": [],
+    "diagram": "L12-06",
+    "steps": [
+      "An encoder block contains self-attention followed by a position-wise feed-forward network.",
+      "Each sublayer has a residual connection, and normalization is also part of the block. The encoder can use both earlier and later source positions."
+    ]
+  },
+  {
+    "id": "L12-07",
+    "lecture": 12,
+    "type": "Draw",
+    "question": "Draw a Transformer decoder block and identify its additional attention to encoder outputs.",
+    "answer": "A decoder block has masked target self-attention, cross-attention to encoder outputs, and a feed-forward network, with residual connections and normalization. The cross-attention sublayer is absent in a decoder-only language model.",
+    "source": "Lecture 12",
+    "practice": [],
+    "diagram": "L12-07",
+    "steps": [
+      "A decoder block has masked target self-attention, cross-attention to encoder outputs, and a feed-forward network, with residual connections and normalization.",
+      "The cross-attention sublayer is absent in a decoder-only language model."
+    ]
+  },
+  {
+    "id": "L12-08",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "What does the position-wise feed-forward network do, and which token positions share its weights?",
+    "answer": "It applies an MLP to each token's representation separately. The same MLP weights are reused at every position; the values supplied to it differ by position. Attention mixes information across positions, while this MLP transforms each resulting representation.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-09",
+    "lecture": 12,
+    "type": "Apply",
+    "question": "Mark the permitted entries of a small causal attention mask.",
+    "answer": "For positions 1,2,3, permitted keys are respectively {1}, {1,2}, and {1,2,3}. Mask entries above the diagonal are forbidden. This assumes shifted targets, so each position predicts the next token.",
+    "source": "Lecture 12",
+    "practice": [],
+    "setup": "Three shifted target-input positions, each predicting the next token. List permitted key positions for queries 1,2,3.",
+    "hint": "The diagonal is permitted; later input positions are not.",
+    "steps": [
+      "For positions 1,2,3, permitted keys are respectively {1}, {1,2}, and {1,2,3}.",
+      "Mask entries above the diagonal are forbidden. This assumes shifted targets, so each position predicts the next token."
+    ]
+  },
+  {
+    "id": "L12-10",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why must decoder self-attention hide future target tokens? Why can cross-attention inspect the whole source?",
+    "answer": "Future target tokens would reveal the answer during training. Source tokens are already observed before translation begins, so attending to the full source does not leak future target answers.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-11",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "What can different attention heads learn that one head might not capture?",
+    "answer": "Each head has its own projections and attention weights. Heads can learn different relationships or retrieve different kinds of information at the same time; they are not required to learn distinct human-named roles.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-12",
+    "lecture": 12,
+    "type": "Calculate",
+    "question": "Given model width and head count, calculate per-head width and the concatenated width.",
+    "answer": "Each head has width $96/3=32$. Concatenating three 32-coordinate outputs returns width 96, before the output projection.",
+    "source": "Lecture 12",
+    "practice": [],
+    "setup": "Model width 96 split evenly among 3 heads.",
+    "hint": "Divide for one head; add widths when concatenating.",
+    "steps": [
+      "Each head has width $96/3=32$.",
+      "Concatenating three 32-coordinate outputs returns width 96, before the output projection."
+    ]
+  },
+  {
+    "id": "L12-13",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "What do sequence length, representation width, and network depth each count?",
+    "answer": "Sequence length counts tokens. Width counts coordinates per token vector. Depth counts layers. A 5-token sequence with 8 coordinates per token has a $5\\times8$ representation, independent of how many layers process it.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-14",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "What does permutation equivariance mean for self-attention without positional information?",
+    "answer": "If you permute input token rows, unmasked self-attention without positions permutes its output rows in the same way. Its calculation has no explicit knowledge of which row came first. A causal mask is a separate source of order-dependent structure.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-15",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why is positional information needed, and how is it combined with token embeddings?",
+    "answer": "Word order changes meaning. Positional vectors supply information about location; the standard setup adds a position vector to each token embedding. No sinusoidal formula is needed here.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-16",
+    "lecture": 12,
+    "type": "Apply",
+    "question": "Distinguish the two token orders 'dog bites person' and 'person bites dog' when explaining the need for position.",
+    "answer": "The same words occur in both sentences, but their order changes who does the biting. Content alone cannot express that distinction in an unmasked position-free encoder. Adding position information lets representations distinguish the roles created by order.",
+    "source": "Lecture 12",
+    "practice": [],
+    "steps": [
+      "The same words occur in both sentences, but their order changes who does the biting.",
+      "Content alone cannot express that distinction in an unmasked position-free encoder. Adding position information lets representations distinguish the roles created by order."
+    ]
+  },
+  {
+    "id": "L12-17",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Which RNN computations must wait for earlier states, and which independent examples or directions can run in parallel?",
+    "answer": "An RNN's state at time $t$ waits for state $t-1$ within that direction. Different batch examples can run in parallel, and the two directions of a bidirectional RNN can be computed independently, though each direction remains sequential.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-18",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why can a Transformer train on many target positions at once but still generate target tokens sequentially?",
+    "answer": "Training has the true target sequence, shifted by one token, so masked attention can calculate many positions at once without revealing future targets.",
+    "source": "Lecture 12 · Practice 3c",
+    "practice": [
+      "3c"
+    ],
+    "context": "Generation does not know the next token until it is produced, so each new token depends on the previous result."
+  },
+  {
+    "id": "L12-19",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Give one computational advantage and one disadvantage of Transformers compared with RNNs.",
+    "answer": "Transformers can process many positions in parallel during training. However, full attention compares many pairs of positions, so its pairwise work and attention storage grow quadratically with length, unlike an RNN's fixed-size recurrent state.",
+    "source": "Lecture 12 · Practice 3c",
+    "practice": [
+      "3c"
+    ]
+  },
+  {
+    "id": "L12-20",
+    "lecture": 12,
+    "type": "Calculate",
+    "question": "If sequence length doubles at fixed width, compare pairwise attention work and the attention-matrix size.",
+    "answer": "The number of pairs grows from $n^2$ to $(2n)^2=4n^2$. At fixed width, pairwise attention work and a materialized attention matrix both grow by a factor of four.",
+    "source": "Lecture 12",
+    "practice": [],
+    "setup": "Sequence length changes from n to 2n; representation width is fixed. Standard pairwise attention is materialized.",
+    "hint": "Count query/key pairs before and after doubling.",
+    "steps": [
+      "The number of pairs grows from $n^2$ to $(2n)^2=4n^2$.",
+      "At fixed width, pairwise attention work and a materialized attention matrix both grow by a factor of four."
+    ]
+  },
+  {
+    "id": "L12-21",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "What is a key/value cache, and why does it grow during generation?",
+    "answer": "It stores earlier keys and values so generation does not need to recompute them at every step. Each new token adds entries, so the cache grows with the generated prefix.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-22",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why are model parameter memory, training activations, and generation-cache memory different costs?",
+    "answer": "Parameter memory stores learned weights. Training activations store intermediate values needed for backpropagation. A generation cache stores earlier token representations. Increasing sequence length can increase the latter costs without changing parameter count.",
+    "source": "Lecture 12",
+    "practice": []
+  },
+  {
+    "id": "L12-23",
+    "lecture": 12,
+    "type": "Recall",
+    "question": "Explain BERT's masked language modeling task using a sentence with a missing word.",
+    "answer": "Replace some input tokens with masks and train the model to predict the missing originals. For 'The cat [MASK] on the mat', the target might be 'sat'. The input gives context on both sides.",
+    "source": "Lecture 12 · Practice 3d",
+    "practice": [
+      "3d"
+    ]
+  },
+  {
+    "id": "L12-24",
+    "lecture": 12,
+    "type": "Explain",
+    "question": "Why can masked prediction learn useful representations using both left and right context?",
+    "answer": "To predict a missing word, the model must learn syntax, meaning, and relationships to surrounding words. Both left and right context are allowed because it is reconstructing masked input, not generating an unseen future from left to right.",
+    "source": "Lecture 12 · Practice 3d",
+    "practice": [
+      "3d"
+    ]
+  },
+  {
+    "id": "L12-25",
+    "lecture": 12,
+    "type": "Apply",
+    "question": "Compare BERT-style encoding with a causal Transformer decoder: visible context, training task, and ordinary generation use.",
+    "answer": "BERT-style encoders use bidirectional input context and masked prediction to learn representations. Causal decoder language models see only the permitted prefix and train to predict next tokens, making them directly suited to left-to-right generation.",
+    "source": "Lecture 12",
+    "practice": [],
+    "steps": [
+      "BERT-style encoders use bidirectional input context and masked prediction to learn representations.",
+      "Causal decoder language models see only the permitted prefix and train to predict next tokens, making them directly suited to left-to-right generation."
+    ]
+  },
+  {
+    "id": "L13-01",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "Why can computing Q(K-transpose V) avoid an n-by-n intermediate? First compare the groupings without softmax.",
+    "answer": "Compute $K^TV$ first: an $n\\times d$ sequence becomes a $d\\times d$ summary. Each query then reads that summary. Computing $QK^T$ first instead creates $n\\times n$ pairwise scores. This regrouping applies to the linear products, not ordinary softmax.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L13-02",
+    "lecture": 13,
+    "type": "Calculate",
+    "question": "In the practice exam's element-wise feature-map setting, find the four requested linear-attention shapes. Treat the feature map as a supplied shape-preserving operation.",
+    "answer": "An element-wise map leaves dimensions unchanged: $\\phi(Q)$ and $\\phi(K)$ are $n\\times d$. The summary $\\phi(K)^TV$ is $d\\times d$, and the final output is $n\\times d$.",
+    "source": "Lecture 13 · Practice 5a",
+    "practice": [
+      "5a"
+    ],
+    "setup": "Q, K, V each have shape n×d. The supplied feature map φ acts element-wise, so it preserves shape. Group as φ(Q)[φ(K)ᵀV].",
+    "hint": "Read the inner product first and match its contracted dimensions.",
+    "steps": [
+      "An element-wise map leaves dimensions unchanged: $\\phi(Q)$ and $\\phi(K)$ are $n\\times d$.",
+      "The summary $\\phi(K)^TV$ is $d\\times d$, and the final output is $n\\times d$."
+    ]
+  },
+  {
+    "id": "L13-03",
+    "lecture": 13,
+    "type": "Calculate",
+    "question": "Derive linear attention's operation count from its two matrix products.",
+    "answer": "The summary multiplication costs order $nd^2$; using it for all queries costs another order $nd^2$. Together the scaling is $O(nd^2)$, rather than $O(n^2d)$ for the pairwise attention part.",
+    "source": "Lecture 13 · Practice 5b",
+    "practice": [
+      "5b"
+    ],
+    "setup": "Q, K, V are n×d. The shape-preserving map φ is given. Compute φ(Q)[φ(K)ᵀV] using ordinary dense matrix multiplication.",
+    "hint": "Multiplying a×b by b×c takes order abc work.",
+    "steps": [
+      "The summary multiplication costs order $nd^2$; using it for all queries costs another order $nd^2$.",
+      "Together the scaling is $O(nd^2)$, rather than $O(n^2d)$ for the pairwise attention part."
+    ]
+  },
+  {
+    "id": "L13-04",
+    "lecture": 13,
+    "type": "Calculate",
+    "question": "Separate the fixed key/value summary size from storing all input/output arrays when stating linear-attention memory.",
+    "answer": "The summary itself uses $O(d^2)$ memory. If we also retain the full input/query/key/value/output arrays, memory is $O(nd+d^2)$. Do not call the entire batched calculation constant-memory just because its summary is fixed-size.",
+    "source": "Lecture 13 · Practice 5c",
+    "practice": [
+      "5c"
+    ],
+    "setup": "Q, K, V and the output are n×d. The attention summary is computed as KᵀV, or the same product with supplied shape-preserving maps. Ignore other layers.",
+    "hint": "Count the d×d summary separately from all n×d arrays.",
+    "steps": [
+      "The summary itself uses $O(d^2)$ memory.",
+      "If we also retain the full input/query/key/value/output arrays, memory is $O(nd+d^2)$. Do not call the entire batched calculation constant-memory just because its summary is fixed-size."
+    ]
+  },
+  {
+    "id": "L13-05",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "When is the linear-attention grouping more efficient than pairwise attention, and why?",
+    "answer": "The linear grouping is especially helpful when $n$ is much larger than $d$. It avoids a large pairwise matrix and makes the attention work linear in sequence length for fixed width. Actual speed also depends on other layers and implementation.",
+    "source": "Lecture 13 · Practice 5d",
+    "practice": [
+      "5d"
+    ]
+  },
+  {
+    "id": "L13-06",
+    "lecture": 13,
+    "type": "Calculate",
+    "question": "For two small supplied choices of n and d, compare n-squared-d work with n-d-squared work.",
+    "answer": "For $n=1000,d=32$: pairwise $n^2d=32,000,000$, linear $nd^2=1,024,000$. For $n=16,d=64$: pairwise 16,384, linear 65,536. These compare scaling terms, not complete runtime measurements.",
+    "source": "Lecture 13",
+    "practice": [],
+    "setup": "Compare n²d with nd² for (n,d)=(1000,32) and (16,64). Ignore constant factors and other layers.",
+    "hint": "When n is smaller than d, linear attention’s n-scaling alone does not ensure lower work.",
+    "steps": [
+      "For $n=1000,d=32$: pairwise $n^2d=32,000,000$, linear $nd^2=1,024,000$.",
+      "For $n=16,d=64$: pairwise 16,384, linear 65,536. These compare scaling terms, not complete runtime measurements."
+    ]
+  },
+  {
+    "id": "L13-07",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "Why can ordinary softmax attention not be made equivalent just by moving parentheses?",
+    "answer": "Softmax is a nonlinear normalization applied to pairwise scores. It cannot generally move through matrix multiplication. Linear attention changes or approximates the similarity calculation to enable summaries; the practice expression supplies that change.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L13-08",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "What does compressing key/value information into a summary gain, and what retrieval detail can it lose?",
+    "answer": "A fixed-size summary saves history storage and repeated pair comparisons. But several tokens share the same compressed summary, making precise retrieval of an arbitrary earlier token potentially harder than retaining its separate key and value.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L13-09",
+    "lecture": 13,
+    "type": "Recall",
+    "question": "How do sparse attention and low-rank attention reduce work in different ways?",
+    "answer": "Sparse attention keeps only selected original token connections. Low-rank attention compresses many source positions into fewer combined representations. Both reduce work, but they discard detail in different ways.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L13-10",
+    "lecture": 13,
+    "type": "Apply",
+    "question": "Distinguish attending to selected original tokens from attending to compressed combinations of tokens.",
+    "answer": "Attending to ten selected original positions is sparse selection. Attending to ten learned combinations of all positions is compression. The same number of attention columns does not imply the same information is stored in each column.",
+    "source": "Lecture 13",
+    "practice": [],
+    "steps": [
+      "Attending to ten selected original positions is sparse selection.",
+      "Attending to ten learned combinations of all positions is compression. The same number of attention columns does not imply the same information is stored in each column."
+    ]
+  },
+  {
+    "id": "L13-11",
+    "lecture": 13,
+    "type": "Recall",
+    "question": "What do the expert networks and gating/router network do?",
+    "answer": "Experts are networks that transform inputs or make predictions. A gating network, or router, assigns input-dependent weights or chooses which experts will process an input. In a Transformer it typically routes each token to a few expert MLPs.",
+    "source": "Lecture 13 · Practice 7a",
+    "practice": [
+      "7a"
+    ]
+  },
+  {
+    "id": "L13-12",
+    "lecture": 13,
+    "type": "Recall",
+    "question": "In the supplied classical MoE loss, identify the gating proportion, target, and expert prediction.",
+    "answer": "$p_k^c$ is expert $k$'s gating proportion for example $c$. $t^c$ is that example's target. $o_k^c$ is expert $k$'s prediction. The squared difference measures its error, and $\\sigma^2$ sets the error scale.",
+    "source": "Lecture 13 · Practice 7b",
+    "practice": [
+      "7b"
+    ],
+    "setup": "The supplied classical loss is $E^c=-\\log\\sum_k p_k^c\\exp(-\\|t^c-o_k^c\\|^2/(2\\sigma^2))$.",
+    "hint": "Separate the router’s weight from the expert’s prediction and the correct target."
+  },
+  {
+    "id": "L13-13",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "Read the classical MoE loss in words: how does a better-fitting expert affect its contribution inside the mixture?",
+    "answer": "Each expert contributes its gating weight times a fit score.",
+    "source": "Lecture 13 · Practice 7b",
+    "practice": [
+      "7b"
+    ],
+    "setup": "The supplied classical loss is $E^c=-\\log\\sum_k p_k^c\\exp(-\\|t^c-o_k^c\\|^2/(2\\sigma^2))$. Here $p_k^c$ is a gating proportion, $t^c$ the target, and $o_k^c$ the expert prediction.",
+    "context": "Smaller squared error makes its exponential fit score larger. The loss is the negative log of the sum, so a larger total fit gives a lower loss. It is a mixture score, not simply the error of an averaged prediction."
+  },
+  {
+    "id": "L13-14",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "How does classical all-expert evaluation differ from sparse top-k routing in a Transformer MLP?",
+    "answer": "The classical formulation evaluates every expert and combines their likelihood contributions. Sparse Transformer routing evaluates only selected experts per token and combines their output vectors, trained with the model's usual task loss.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L13-15",
+    "lecture": 13,
+    "type": "Calculate",
+    "question": "For a supplied number of stored experts and active experts per token, distinguish total parameters from active computation.",
+    "answer": "All eight experts' weights are stored. Each token activates two, so active expert computation corresponds to two experts rather than all eight. This comparison excludes shared attention/router computation.",
+    "source": "Lecture 13",
+    "practice": [],
+    "setup": "A Transformer layer stores 8 equal-sized expert networks and routes each token to 2.",
+    "hint": "Stored capacity and work on one token are different quantities.",
+    "steps": [
+      "All eight experts' weights are stored.",
+      "Each token activates two, so active expert computation corresponds to two experts rather than all eight. This comparison excludes shared attention/router computation."
+    ]
+  },
+  {
+    "id": "L13-16",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "Give two benefits of Transformer MoE and explain why using fewer experts per token does not remove their stored weights.",
+    "answer": "Sparse routing provides more total expert capacity for a given active compute budget. Experts can also execute on different devices. All expert weights still need storage, so sparse activation is not a corresponding reduction in total parameter memory.",
+    "source": "Lecture 13 · Practice 7c",
+    "practice": [
+      "7c"
+    ]
+  },
+  {
+    "id": "L13-17",
+    "lecture": 13,
+    "type": "Explain",
+    "question": "Why can unbalanced routing cause a problem, and what is load balancing intended to encourage?",
+    "answer": "If most tokens choose a few experts, those experts become bottlenecks while others are underused. Load-balancing objectives encourage a better distribution of token traffic; they do not guarantee experts specialize in human-interpretable topics.",
+    "source": "Lecture 13",
+    "practice": []
+  },
+  {
+    "id": "L14-01",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What is the difference between an adaptation method and a training objective?",
+    "answer": "A method says what changes, such as full weights, adapters, or the input prompt. An objective says what behavior training rewards, such as matching target tokens or preferred responses. LoRA can be used with different objectives.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-02",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What access do open-weight and ordinary closed-API models provide? Why do open weights not necessarily imply open data or an unrestricted license?",
+    "answer": "Open weights allow weight-level inspection and training when the tooling permits.",
+    "source": "Lecture 14",
+    "practice": [],
+    "context": "A normal closed API exposes inputs and outputs, not internal trainable weights or gradients. Released weights do not automatically include training data, code, or unrestricted licensing."
+  },
+  {
+    "id": "L14-03",
+    "lecture": 14,
+    "type": "Apply",
+    "question": "Classify full fine-tuning, LoRA, prompting, RAG, ICL, soft prompting, distillation, and RLHF by required access and what is updated.",
+    "answer": "Full fine-tuning and LoRA train model weights or additions with gradient access. Written prompts, RAG, and ICL change inputs without weight updates. Soft prompting trains input vectors through a frozen model. Distillation trains a student; RLHF updates a model using preference feedback and training access.",
+    "source": "Lecture 14 · Practice 6c",
+    "practice": [
+      "6c"
+    ],
+    "steps": [
+      "Full fine-tuning and LoRA train model weights or additions with gradient access.",
+      "Written prompts, RAG, and ICL change inputs without weight updates. Soft prompting trains input vectors through a frozen model. Distillation trains a student; RLHF updates a model using preference feedback and training access."
+    ]
+  },
+  {
+    "id": "L14-04",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "How does supervised fine-tuning adapt a pretrained model to a new task?",
+    "answer": "Continue training the pretrained model on examples of the desired task, such as questions paired with good answers. The usual next-token loss rewards matching those target answers.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-05",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "What is catastrophic forgetting, and how can replay or regularization help?",
+    "answer": "Fine-tuning on a narrow task can weaken earlier abilities. Replay mixes general examples into the new data; regularization discourages excessive movement from the base model. These can reduce forgetting, not guarantee its absence.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-06",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "Explain LoRA's W plus BA update: what stays frozen, and what is trained?",
+    "answer": "Freeze $W$ and train small factors $B$ and $A$, giving $W'=W+BA$. The original matrix stays fixed; the product supplies a learned correction with limited rank.",
+    "source": "Lecture 14 · Practice 6b",
+    "practice": [
+      "6b"
+    ]
+  },
+  {
+    "id": "L14-07",
+    "lecture": 14,
+    "type": "Calculate",
+    "question": "Given the original weight shape and adapter rank, find A/B shapes and trainable parameter counts.",
+    "answer": "$B:80\\times5$ and $A:5\\times120$, so $BA:80\\times120$. Trainable entries are $400+600=1000$, compared with $80\\cdot120=9600$ for the full matrix.",
+    "source": "Lecture 14 · Practice 6b",
+    "practice": [
+      "6b"
+    ],
+    "setup": "W has shape 80×120. LoRA uses rank r=5 and W′=W+BA.",
+    "hint": "The inner adapter dimension is 5; BA must have W’s original shape.",
+    "steps": [
+      "$B:80\\times5$ and $A:5\\times120$, so $BA:80\\times120$.",
+      "Trainable entries are $400+600=1000$, compared with $80\\cdot120=9600$ for the full matrix."
+    ]
+  },
+  {
+    "id": "L14-08",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "Why does initializing one adapter factor to zero preserve the initial base-model output?",
+    "answer": "If $B=0$, then $BA=0$ and the adapted matrix initially equals $W$. A typical setup initializes the other factor randomly so learning can begin.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-09",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "Which training and per-task storage costs can LoRA reduce, and which base-model costs remain?",
+    "answer": "LoRA reduces the number of parameters needing gradients and optimizer state, and stores small task-specific adapters. The large frozen base model still occupies memory and must be evaluated. After training the update can be merged into its weight matrix.",
+    "source": "Lecture 14 · Practice 6b",
+    "practice": [
+      "6b"
+    ]
+  },
+  {
+    "id": "L14-10",
+    "lecture": 14,
+    "type": "Apply",
+    "question": "Give two methods usable through a normal closed-model API and two requiring weight/gradient training access.",
+    "answer": "Written prompting and RAG can work through ordinary closed APIs. Full fine-tuning and LoRA require a training interface with suitable weight access. These methods also work with open models; they are not exclusive to closed ones.",
+    "source": "Lecture 14 · Practice 6c",
+    "practice": [
+      "6c"
+    ],
+    "steps": [
+      "Written prompting and RAG can work through ordinary closed APIs.",
+      "Full fine-tuning and LoRA require a training interface with suitable weight access. These methods also work with open models; they are not exclusive to closed ones."
+    ]
+  },
+  {
+    "id": "L14-11",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What is prompt engineering? Give a concrete instruction or output-format example.",
+    "answer": "Change the instructions or context given to the model. For example: 'Summarize the passage in three sentences and list two unanswered questions.' This changes input, not learned weights.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-12",
+    "lecture": 14,
+    "type": "Apply",
+    "question": "Distinguish zero-shot prompting, few-shot in-context learning, and parameter fine-tuning.",
+    "answer": "Zero-shot supplies instructions without solved examples. Few-shot ICL places examples in the current prompt without updating weights. Fine-tuning uses a training loss to change parameters so the examples affect the learned model.",
+    "source": "Lecture 14",
+    "practice": [],
+    "steps": [
+      "Zero-shot supplies instructions without solved examples.",
+      "Few-shot ICL places examples in the current prompt without updating weights. Fine-tuning uses a training loss to change parameters so the examples affect the learned model."
+    ]
+  },
+  {
+    "id": "L14-13",
+    "lecture": 14,
+    "type": "Draw",
+    "question": "Trace a RAG query through retrieval, context insertion, and answer generation.",
+    "answer": "Search an indexed document collection for relevant passages, add selected passages to the question's prompt, then ask the model to answer using that context. The retrieval source is external to the model's stored weights.",
+    "source": "Lecture 14",
+    "practice": [],
+    "diagram": "L14-13",
+    "steps": [
+      "Search an indexed document collection for relevant passages, add selected passages to the question's prompt, then ask the model to answer using that context.",
+      "The retrieval source is external to the model's stored weights."
+    ]
+  },
+  {
+    "id": "L14-14",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "Why can RAG help with changing or private information? Why does retrieval not guarantee a correct answer?",
+    "answer": "Retrieved context can contain facts newer than pretraining or private to a collection. But the search may miss the right passage, sources may be wrong, or the model may misread them. Basic RAG changes context rather than retraining the generator.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-15",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What are soft prompts, how do they differ from written prompts, and which parameters are trained?",
+    "answer": "Soft prompts are learned numerical vectors placed before input embeddings, not necessarily words. Their parameters are trained while base-model weights stay fixed. Written prompts instead consist of ordinary input text chosen by a person or program.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-16",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "Why does training a soft prompt need gradients through a frozen model?",
+    "answer": "The task loss must tell the earlier prompt vectors how changing them would affect the output. That derivative passes through the frozen model's computations even though the model's own weights are not updated.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-17",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What is distillation, and how do the teacher and student differ during training?",
+    "answer": "A teacher supplies predictions or examples; a student trains to imitate them, often to make deployment cheaper. The teacher stays fixed while student weights change. Text from a closed teacher can train a separately accessible student.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-18",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "What information can soft teacher targets convey beyond the most likely label? What can API-generated text provide instead?",
+    "answer": "Soft targets reveal relative plausibility among alternatives, not just the winning class. Generated API text can provide imitation examples even if full probability distributions are unavailable; that is less information than full soft targets.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-19",
+    "lecture": 14,
+    "type": "Recall",
+    "question": "What are the main RLHF stages, and what does the reward model learn?",
+    "answer": "Collect human comparisons, fit a reward model to predict preferred responses, then optimize the language model for higher reward while limiting drift from a reference. The reward model predicts preference, not guaranteed factual truth.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-20",
+    "lecture": 14,
+    "type": "Explain",
+    "question": "Why constrain departure from a reference model, and what is reward hacking?",
+    "answer": "A reference penalty limits large shifts in behavior. Reward hacking happens when the model exploits weaknesses in the reward score, such as becoming verbose because length is overrewarded, without achieving the intended usefulness.",
+    "source": "Lecture 14",
+    "practice": []
+  },
+  {
+    "id": "L14-21",
+    "lecture": 14,
+    "type": "Apply",
+    "question": "Explain how fine-tuning data or human preference data could reduce or worsen demographic bias.",
+    "answer": "Fine-tuning can include examples representing neglected groups, while preference data can reward respectful, representative responses. Either can worsen bias if data or raters overrepresent some viewpoints. Better performance on an adaptation dataset is not proof of fair behavior across groups.",
+    "source": "Lecture 14 · Practice 6a",
+    "practice": [
+      "6a"
+    ],
+    "steps": [
+      "Fine-tuning can include examples representing neglected groups, while preference data can reward respectful, representative responses.",
+      "Either can worsen bias if data or raters overrepresent some viewpoints. Better performance on an adaptation dataset is not proof of fair behavior across groups."
+    ]
+  },
+  {
+    "id": "L14-22",
+    "lecture": 14,
+    "type": "Apply",
+    "question": "How can persona-specific soft prompts change a frozen model's response distribution, and why is that not proof of fairness?",
+    "answer": "A small model maps a persona representation to soft prompt vectors, changing the frozen model's input and thus its answers. Steering toward a group's response patterns shows controllability, not proof that predictions are unbiased or fair for every use.",
+    "source": "Lecture 14",
+    "practice": [],
+    "steps": [
+      "A small model maps a persona representation to soft prompt vectors, changing the frozen model's input and thus its answers.",
+      "Steering toward a group's response patterns shows controllability, not proof that predictions are unbiased or fair for every use."
+    ]
+  },
+  {
+    "id": "L15-01",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "What is a generative model, and why do both sample realism and variety matter?",
+    "answer": "It learns how to produce examples from a data distribution. Realistic individual samples are not enough if important kinds of data are missing. A digit model should make plausible digits and cover different digits and handwriting.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-02",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "How does an autoregressive model use earlier elements to predict the next one?",
+    "answer": "Predict a distribution for the next element using only earlier elements, sample one, then repeat. The full sequence probability factors into these conditional probabilities.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-03",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "Choose an image-pixel order and identify the information allowed for one pixel prediction.",
+    "answer": "For row order on a $2\\times2$ image, predicting bottom-left can use top-left and top-right. Bottom-right and bottom-left itself are not available as target information for that prediction.",
+    "source": "Lecture 15",
+    "practice": [],
+    "setup": "Use row order on a 2×2 image: top-left, top-right, bottom-left, bottom-right. Predict bottom-left.",
+    "hint": "Only earlier values in the selected order are available.",
+    "steps": [
+      "For row order on a $2\\times2$ image, predicting bottom-left can use top-left and top-right.",
+      "Bottom-right and bottom-left itself are not available as target information for that prediction."
+    ]
+  },
+  {
+    "id": "L15-04",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "What makes a convolution causal, and why does autoregressive prediction require causality?",
+    "answer": "A prediction cannot depend on future values or its own unknown target. Causal connections enforce this during training, preventing answer leakage from values that will not exist yet during generation.",
+    "source": "Lecture 15 · Practice 10a",
+    "practice": [
+      "10a"
+    ]
+  },
+  {
+    "id": "L15-05",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Compare causal CNNs and RNNs by available history, parallel training, and sequential generation.",
+    "answer": "An RNN can carry information from the entire past in its fixed state, but computes time steps sequentially.",
+    "source": "Lecture 15 · Practice 10b",
+    "practice": [
+      "10b"
+    ],
+    "context": "A finite causal CNN has a limited receptive field and trains many positions in parallel. Both still generate autoregressively, waiting for earlier generated values."
+  },
+  {
+    "id": "L15-06",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "What is a receptive field, and what does dilation change about filter connections?",
+    "answer": "A receptive field is the set of input positions that can affect an output. Dilation spaces a filter's connections farther apart, expanding reach without increasing the number of weights in a fixed-size filter.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-07",
+    "lecture": 15,
+    "type": "Calculate",
+    "question": "Find the receptive field of four two-tap layers with dilation 1, then with dilations 1,2,4,8.",
+    "answer": "With stride 1 and two taps per layer, the span is $1+\\sum_l d_l$. Four dilation-1 layers give $1+4=5$ input positions. Dilations 1,2,4,8 give $1+1+2+4+8=16$ positions.",
+    "source": "Lecture 15 · Practice 10c",
+    "practice": [
+      "10c"
+    ],
+    "setup": "Four stride-1 layers, two taps per filter. Compare dilations (1,1,1,1) and (1,2,4,8).",
+    "hint": "Start from one position and add each layer’s dilation to the span.",
+    "steps": [
+      "With stride 1 and two taps per layer, the span is $1+\\sum_l d_l$.",
+      "Four dilation-1 layers give $1+4=5$ input positions. Dilations 1,2,4,8 give $1+1+2+4+8=16$ positions."
+    ]
+  },
+  {
+    "id": "L15-08",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Why does WaveNet use dilation for long raw-audio sequences?",
+    "answer": "Raw audio has thousands of sample positions per second. Dilation gives each prediction a much longer context without requiring one ordinary convolutional layer per additional past position.",
+    "source": "Lecture 15 · Practice 10c",
+    "practice": [
+      "10c"
+    ]
+  },
+  {
+    "id": "L15-09",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "What do a GAN generator, random latent code, generated image, and discriminator score represent?",
+    "answer": "$z$ is a random code. $G(z)$ is the generated example. $D(x)$ is the discriminator's predicted probability that image $x$ is real; $D(G(z))$ evaluates a generated image using the same discriminator.",
+    "source": "Lecture 15 · Practice 1a",
+    "practice": [
+      "1a"
+    ]
+  },
+  {
+    "id": "L15-10",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Read the two terms of the discriminator loss in words and explain their target labels.",
+    "answer": "The real term $-\\log D(x)$ penalizes low scores on real images. The fake term $-\\log(1-D(G(z)))$ penalizes high scores on generated images. The discriminator's correct targets are real=1 and generated=0.",
+    "source": "Lecture 15 · Practice 1b",
+    "practice": [
+      "1b"
+    ],
+    "setup": "Use the discriminator loss $-\\log D(x)-\\log(1-D(G(z)))$, for real data $x$ and random code $z$."
+  },
+  {
+    "id": "L15-11",
+    "lecture": 15,
+    "type": "Calculate",
+    "question": "Compare discriminator loss contributions for supplied real and generated scores.",
+    "answer": "For real 0.9 and generated 0.1, loss is $-2\\log0.9\\approx0.21$. Reversing the scores gives $-2\\log0.1\\approx4.61$. Correct confident classifications have the smaller loss.",
+    "source": "Lecture 15",
+    "practice": [],
+    "setup": "Use Lᴅ=−log(r)−log(1−s). Compare (real r, generated s)=(0.9,0.1) with (0.1,0.9), using natural logs.",
+    "hint": "For the generated image, use 1−s in the discriminator loss.",
+    "steps": [
+      "For real 0.9 and generated 0.1, loss is $-2\\log0.9\\approx0.21$.",
+      "Reversing the scores gives $-2\\log0.1\\approx4.61$. Correct confident classifications have the smaller loss."
+    ]
+  },
+  {
+    "id": "L15-12",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Why is opposing the discriminator's objective a sensible original generator objective?",
+    "answer": "The discriminator wants generated images to receive low realness scores. The generator wants its images to receive high scores, so opposing the discriminator's objective expresses the competing goal. The real-data term has no generator dependence.",
+    "source": "Lecture 15 · Practice 1c",
+    "practice": [
+      "1c"
+    ]
+  },
+  {
+    "id": "L15-13",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "Trace a discriminator update: data used, weights changed, and directions desired for its two output scores.",
+    "answer": "Use real images and generator-produced images with labels 1 and 0. Update only discriminator weights. Aim to increase real-image scores and decrease generated-image scores; generated images are treated as fixed for this step.",
+    "source": "Lecture 15",
+    "practice": [],
+    "steps": [
+      "Use real images and generator-produced images with labels 1 and 0.",
+      "Update only discriminator weights. Aim to increase real-image scores and decrease generated-image scores; generated images are treated as fixed for this step."
+    ]
+  },
+  {
+    "id": "L15-14",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "Trace a generator update: data used, weights held fixed, and the gradient path.",
+    "answer": "Generate images, score them with the discriminator, and backpropagate the generator loss through both networks' operations. Keep discriminator weights fixed and update only generator weights, aiming to increase generated-image scores.",
+    "source": "Lecture 15",
+    "practice": [],
+    "steps": [
+      "Generate images, score them with the discriminator, and backpropagate the generator loss through both networks' operations.",
+      "Keep discriminator weights fixed and update only generator weights, aiming to increase generated-image scores."
+    ]
+  },
+  {
+    "id": "L15-15",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Why must gradients pass through the discriminator during generator training even though its weights stay fixed?",
+    "answer": "The discriminator's derivative tells how changing the generated image would change its score. The generator needs that information to change its weights. Freezing weights does not mean stopping the gradient to its input.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-16",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "State the original and modified generator losses using a clearly defined generated-image score.",
+    "answer": "For $s=D(G(z))$, the original generator loss minimized is $\\log(1-s)$. The modified non-saturating loss is $-\\log s$. Both encourage larger realness scores on generated images.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-17",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "What is saturation, and why use the non-saturating generator loss?",
+    "answer": "Under the original objective, confidently rejected generated images can yield very weak gradients through a sigmoid discriminator. The non-saturating loss supplies a stronger signal in that situation, helping poor outputs improve.",
+    "source": "Lecture 15 · Practice 1d",
+    "practice": [
+      "1d"
+    ]
+  },
+  {
+    "id": "L15-18",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "How do mode collapse, missing modes, and memorization differ?",
+    "answer": "Mode collapse means too little output variety, often similar results from different codes. Missing modes means some data types are absent. Memorization means reproducing training examples rather than adequately learning varied new examples.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-19",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Why can realistic samples coexist with poor distribution coverage or difficult likelihood evaluation?",
+    "answer": "A model can make convincing 7s while never making other digits. Ordinary GANs also provide sampling without a generally tractable likelihood formula for specified data. Sample appearance alone does not settle coverage or memorization.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-20",
+    "lecture": 15,
+    "type": "Recall",
+    "question": "After GAN training, which network is used to generate a new image?",
+    "answer": "The generator is sufficient: sample a random code and run it forward. The discriminator guided training but is not needed to make an ordinary GAN image afterward.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-21",
+    "lecture": 15,
+    "type": "Draw",
+    "question": "Show a CycleGAN round trip with two generators and label the roles of its two discriminators.",
+    "answer": "One generator maps domain A to B; the other maps B to A. Each domain has a discriminator for realism. The round trip from an A image returns to its original A image, with a reverse cycle for B images.",
+    "source": "Lecture 15",
+    "practice": [],
+    "diagram": "L15-21",
+    "steps": [
+      "One generator maps domain A to B; the other maps B to A.",
+      "Each domain has a discriminator for realism. The round trip from an A image returns to its original A image, with a reverse cycle for B images."
+    ]
+  },
+  {
+    "id": "L15-22",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "What does unpaired data mean in CycleGAN? Why are paired images not required?",
+    "answer": "There are two separate collections, such as horse photos and zebra photos, without matched versions of the same scene. Adversarial feedback checks the target domain and cycle consistency checks recovery of the input, so paired target images are not required.",
+    "source": "Lecture 15",
+    "practice": []
+  },
+  {
+    "id": "L15-23",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "Distinguish target-domain realism from cycle consistency; identify the original image used as reconstruction target.",
+    "answer": "The adversarial term asks whether a translation resembles the target domain. The cycle term compares the round-trip reconstruction with the original input. A realistic zebra unrelated to the input scene can pass a realism check but fail to preserve information.",
+    "source": "Lecture 15",
+    "practice": [],
+    "steps": [
+      "The adversarial term asks whether a translation resembles the target domain.",
+      "The cycle term compares the round-trip reconstruction with the original input. A realistic zebra unrelated to the input scene can pass a realism check but fail to preserve information."
+    ]
+  },
+  {
+    "id": "L15-24",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "How would a class-conditional generator receive the requested class?",
+    "answer": "Supply the desired class along with the random code, for example concatenate a class embedding with $z$. The generator can then learn to make images from the requested class instead of choosing category entirely through the random code.",
+    "source": "Lecture 15 · Practice 8a",
+    "practice": [
+      "8a"
+    ],
+    "steps": [
+      "Supply the desired class along with the random code, for example concatenate a class embedding with $z$.",
+      "The generator can then learn to make images from the requested class instead of choosing category entirely through the random code."
+    ]
+  },
+  {
+    "id": "L15-25",
+    "lecture": 15,
+    "type": "Apply",
+    "question": "How would a class-conditional discriminator judge whether an image fits a supplied class?",
+    "answer": "Give the discriminator both image and class. Train it to judge whether the image is a plausible real example for that class, using real labeled images and generated images with their conditioning labels. A realistic image of the wrong class should not count as a successful conditional output.",
+    "source": "Lecture 15 · Practice 8b",
+    "practice": [
+      "8b"
+    ],
+    "steps": [
+      "Give the discriminator both image and class.",
+      "Train it to judge whether the image is a plausible real example for that class, using real labeled images and generated images with their conditioning labels. A realistic image of the wrong class should not count as a successful conditional output."
+    ]
+  },
+  {
+    "id": "L15-26",
+    "lecture": 15,
+    "type": "Explain",
+    "question": "Why might conditioning reduce collapse across classes without preventing collapse within each class? State the limitation.",
+    "answer": "Conditioning can help force coverage across requested classes: asking for each class supplies an explicit requirement.",
+    "source": "Lecture 15 · Practice 8c",
+    "practice": [
+      "8c"
+    ],
+    "context": "But the generator could still produce one style per class, so within-class collapse remains possible. Its success also depends on training; the reduction is not guaranteed."
+  },
+  {
+    "id": "L16-01",
+    "lecture": 16,
+    "type": "Draw",
+    "question": "Draw an ordinary autoencoder, label encoder/code/decoder, and state its reconstruction target.",
+    "answer": "Encoder maps input $x$ to code $z$; decoder maps $z$ to reconstruction $\\hat x$. Train the output to match the original input, for example minimizing squared reconstruction error. The input itself provides the target.",
+    "source": "Lecture 16 · Practice 9a",
+    "practice": [
+      "9a"
+    ],
+    "diagram": "L16-01",
+    "steps": [
+      "Encoder maps input $x$ to code $z$; decoder maps $z$ to reconstruction $\\hat x$.",
+      "Train the output to match the original input, for example minimizing squared reconstruction error. The input itself provides the target."
+    ]
+  },
+  {
+    "id": "L16-02",
+    "lecture": 16,
+    "type": "Recall",
+    "question": "What are a bottleneck and a latent code? Distinguish code width from input size.",
+    "answer": "The latent code is a learned numerical representation. A bottleneck restricts the representation, often using fewer code coordinates than input coordinates. Input size counts observed values; code width counts coordinates retained inside the model.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-03",
+    "lecture": 16,
+    "type": "Calculate",
+    "question": "Compute a small squared reconstruction error from supplied input and reconstructed values.",
+    "answer": "The squared differences are $(1-0)^2=1$ and $(2-1)^2=1$. Their sum is 2. Compare corresponding coordinates, square each difference, then add.",
+    "source": "Lecture 16",
+    "practice": [],
+    "setup": "Input (1,2); reconstruction (0,1). Sum squared coordinate errors.",
+    "hint": "Do not square the total signed error; square each coordinate error first.",
+    "steps": [
+      "The squared differences are $(1-0)^2=1$ and $(2-1)^2=1$.",
+      "Their sum is 2. Compare corresponding coordinates, square each difference, then add."
+    ]
+  },
+  {
+    "id": "L16-04",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "What is the connection between an optimally trained linear autoencoder with squared error and PCA?",
+    "answer": "For centered data, a smaller linear hidden layer and optimal squared-error training recover the PCA reconstruction subspace. Geometrically, this is the best flat line or plane of the chosen dimension for reconstructing the data.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-05",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "How can nonlinear autoencoders represent curved structure, and why does good reconstruction not supply a sampling rule?",
+    "answer": "Nonlinear decoders can describe a curved set of outputs rather than a flat subspace. Good reconstruction only shows that encoder-chosen codes work; it does not specify a useful distribution from which to draw new codes.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-06",
+    "lecture": 16,
+    "type": "Recall",
+    "question": "In a VAE, distinguish the chosen prior, the encoder's input-dependent code distribution, and the decoder's output distribution.",
+    "answer": "The prior is the chosen distribution used to draw codes before seeing an image.",
+    "source": "Lecture 16",
+    "practice": [],
+    "context": "The encoder predicts a distribution of plausible codes for a particular input. The decoder describes possible observations given a code. The encoder's distribution approximates the true posterior."
+  },
+  {
+    "id": "L16-07",
+    "lecture": 16,
+    "type": "Recall",
+    "question": "What are mean, standard deviation, and Gaussian noise in the VAE encoder's output?",
+    "answer": "The mean gives each code coordinate's center; standard deviation gives its spread. Gaussian noise is a random draw that provides variation around that center. The encoder predicts means and spreads, not the random draw itself.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-08",
+    "lecture": 16,
+    "type": "Calculate",
+    "question": "For a supplied code dimension, count predicted means and spreads versus coordinates in one sampled code.",
+    "answer": "A 3-coordinate code requires 3 means and 3 standard deviations, for 6 predicted values. One sample drawn from that distribution still contains only 3 code coordinates.",
+    "source": "Lecture 16",
+    "practice": [],
+    "setup": "The VAE latent code has 3 coordinates.",
+    "hint": "The encoder needs a center and a spread for each coordinate.",
+    "steps": [
+      "A 3-coordinate code requires 3 means and 3 standard deviations, for 6 predicted values.",
+      "One sample drawn from that distribution still contains only 3 code coordinates."
+    ]
+  },
+  {
+    "id": "L16-09",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "What is amortized inference, in plain language?",
+    "answer": "Learn one encoder that quickly predicts a code distribution from an input. This replaces fitting a new approximate posterior through repeated optimization for each individual example.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-10",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Trace one VAE forward pass and explain where randomness enters.",
+    "answer": "The encoder predicts code means and standard deviations from an input. Sample a code, then decode it into a reconstruction or output distribution. Code sampling introduces randomness, so repeated passes for the same input can differ. Decoder sampling may add further randomness.",
+    "source": "Lecture 16 · Practice 4b",
+    "practice": [
+      "4b"
+    ],
+    "steps": [
+      "The encoder predicts code means and standard deviations from an input.",
+      "Sample a code, then decode it into a reconstruction or output distribution. Code sampling introduces randomness, so repeated passes for the same input can differ. Decoder sampling may add further randomness."
+    ]
+  },
+  {
+    "id": "L16-11",
+    "lecture": 16,
+    "type": "Calculate",
+    "question": "Sample a scalar code using supplied mean, standard deviation, and Gaussian noise.",
+    "answer": "$z=\\mu+\\sigma\\epsilon=1+2(0.5)=2$. The encoder sets center and spread; the random noise draw supplies variation. Apply this separately to each coordinate for a vector code.",
+    "source": "Lecture 16",
+    "practice": [],
+    "setup": "A scalar code uses z=μ+σε, with μ=1, σ=2, and sampled ε=0.5.",
+    "hint": "Scale the noise, then shift it by the mean.",
+    "steps": [
+      "$z=\\mu+\\sigma\\epsilon=1+2(0.5)=2$.",
+      "The encoder sets center and spread; the random noise draw supplies variation. Apply this separately to each coordinate for a vector code."
+    ]
+  },
+  {
+    "id": "L16-12",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "What does the reconstruction loss encourage?",
+    "answer": "It rewards preserving enough information in the sampled code to reconstruct the input. With the lecture's fixed-variance Gaussian decoder, this becomes a scaled squared difference between original and reconstructed pixel values.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-13",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "What does the KL regularizer encourage, and how does that help prior-based generation?",
+    "answer": "It penalizes discrepancy between the encoder's code distribution and the chosen prior. This helps the decoder work with codes drawn from the prior at generation time, rather than only distant or overly narrow encoder-selected regions.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-14",
+    "lecture": 16,
+    "type": "Calculate",
+    "question": "Compare two supplied reconstruction-plus-KL costs.",
+    "answer": "Candidate A has $3+5=8$. Candidate B has $5+2=7$, so B has lower total loss despite worse reconstruction alone. Both terms matter and must be compared at the same scaling.",
+    "source": "Lecture 16",
+    "practice": [],
+    "setup": "Candidate A: reconstruction cost 3, KL cost 5. Candidate B: reconstruction cost 5, KL cost 2. Add the terms with equal stated scaling.",
+    "hint": "Better reconstruction alone does not necessarily mean lower total loss.",
+    "steps": [
+      "Candidate A has $3+5=8$.",
+      "Candidate B has $5+2=7$, so B has lower total loss despite worse reconstruction alone. Both terms matter and must be compared at the same scaling."
+    ]
+  },
+  {
+    "id": "L16-15",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Trace ordinary VAE training and identify which networks' weights change.",
+    "answer": "Encode an input, sample its code, decode it, and calculate reconstruction plus KL costs. Backpropagate the total loss and update both encoder and decoder weights. The input is the reconstruction target.",
+    "source": "Lecture 16",
+    "practice": [],
+    "steps": [
+      "Encode an input, sample its code, decode it, and calculate reconstruction plus KL costs.",
+      "Backpropagate the total loss and update both encoder and decoder weights. The input is the reconstruction target."
+    ]
+  },
+  {
+    "id": "L16-16",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Distinguish reconstructing an existing image from generating a new image; identify where the code comes from in each.",
+    "answer": "Reconstruction starts with an existing image and uses its encoder distribution, or mean code. New generation starts by drawing a code from the prior and uses the decoder without the encoder. There is no original image to recover during new generation.",
+    "source": "Lecture 16",
+    "practice": [],
+    "steps": [
+      "Reconstruction starts with an existing image and uses its encoder distribution, or mean code.",
+      "New generation starts by drawing a code from the prior and uses the decoder without the encoder. There is no original image to recover during new generation."
+    ]
+  },
+  {
+    "id": "L16-17",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "Compare how a trained VAE and a trained GAN generate samples.",
+    "answer": "Both sample a random code from a simple chosen prior and run a learned decoder/generator forward.",
+    "source": "Lecture 16 · Practice 4a",
+    "practice": [
+      "4a"
+    ],
+    "context": "The VAE decoder specifies an observation distribution, while a standard GAN generator directly outputs a sample. Neither needs its encoder/discriminator to generate in the ordinary setup."
+  },
+  {
+    "id": "L16-18",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "In a class-conditional VAE, identify where the label goes and how varying label versus code changes the intended output.",
+    "answer": "Give the class label to both encoder and decoder. Holding label fixed while changing code aims to vary style within a category; holding code fixed while changing label aims to vary category with similar style. Perfect separation is not guaranteed.",
+    "source": "Lecture 16",
+    "practice": [],
+    "steps": [
+      "Give the class label to both encoder and decoder.",
+      "Holding label fixed while changing code aims to vary style within a category; holding code fixed while changing label aims to vary category with similar style. Perfect separation is not guaranteed."
+    ]
+  },
+  {
+    "id": "L16-19",
+    "lecture": 16,
+    "type": "Calculate",
+    "question": "Find a halfway latent code and explain how to turn it into an interpolated output.",
+    "answer": "The halfway code is $((2+0)/2,(0+6)/2)=(1,3)$. Pass that code through the decoder. This interpolates codes, not pixel values directly.",
+    "source": "Lecture 16",
+    "practice": [],
+    "setup": "Endpoint codes are (2,0) and (0,6). Find the halfway code and explain how to obtain its image.",
+    "hint": "Average corresponding code coordinates, then use the decoder.",
+    "steps": [
+      "The halfway code is $((2+0)/2,(0+6)/2)=(1,3)$.",
+      "Pass that code through the decoder. This interpolates codes, not pixel values directly."
+    ]
+  },
+  {
+    "id": "L16-20",
+    "lecture": 16,
+    "type": "Recall",
+    "question": "What does a sparse representation mean? Why is sparsity different from merely having a short code?",
+    "answer": "A sparse representation has few active or nonzero coordinates for each example. A short code limits total coordinates; a sparse code can have many available coordinates while using only a small subset per input.",
+    "source": "Lecture 16",
+    "practice": []
+  },
+  {
+    "id": "L16-21",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Modify an autoencoder objective to encourage sparse activations; distinguish a penalty on codes from weight sparsity.",
+    "answer": "Add a penalty on activation size such as $\\lambda\\sum_j|z_j|$ to the reconstruction loss. This encourages many latent activations to be zero or small. Penalizing weights alone instead encourages sparse connections, a different constraint. Here z is the code, and a positive λ controls how strongly sparse activations are encouraged.",
+    "source": "Lecture 16 · Practice 9b",
+    "practice": [
+      "9b"
+    ],
+    "steps": [
+      "Add a penalty on activation size such as $\\lambda\\sum_j|z_j|$ to the reconstruction loss. This encourages many latent activations to be zero or small. Penalizing weights alone instead encourages sparse connections, a different constraint. Here z is the code, and a positive λ controls how strongly sparse activations are encouraged."
+    ]
+  },
+  {
+    "id": "L16-22",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Build a dataset of a frozen model's layer activations and train a sparse autoencoder to reconstruct those activations.",
+    "answer": "Run varied text inputs through the frozen model and collect the chosen layer's activation vectors. Each vector is both an input and reconstruction target for the sparse autoencoder. Train that autoencoder's encoder and decoder, leaving the original model fixed.",
+    "source": "Lecture 16 · Practice 9c",
+    "practice": [
+      "9c"
+    ],
+    "steps": [
+      "Run varied text inputs through the frozen model and collect the chosen layer's activation vectors.",
+      "Each vector is both an input and reconstruction target for the sparse autoencoder. Train that autoencoder's encoder and decoder, leaving the original model fixed."
+    ]
+  },
+  {
+    "id": "L16-23",
+    "lecture": 16,
+    "type": "Apply",
+    "question": "Use dog-related and comparison inputs to investigate which learned features are associated with dogs, and state why association alone is not a causal proof.",
+    "answer": "Compare feature activations on varied dog-related texts and matched non-dog texts. Inspect examples that strongly activate each feature and check held-out examples; include different wording to avoid mistaking a particular word for a broader concept. Correlation suggests an association, not proof that the feature causally controls dog behavior.",
+    "source": "Lecture 16 · Practice 9c",
+    "practice": [
+      "9c"
+    ],
+    "steps": [
+      "Compare feature activations on varied dog-related texts and matched non-dog texts.",
+      "Inspect examples that strongly activate each feature and check held-out examples; include different wording to avoid mistaking a particular word for a broader concept. Correlation suggests an association, not proof that the feature causally controls dog behavior."
+    ]
+  },
+  {
+    "id": "L16-24",
+    "lecture": 16,
+    "type": "Explain",
+    "question": "Compare autoregressive models, GANs, and VAEs by generation speed, feedback source, available likelihood evaluation, and encoding of existing inputs.",
+    "answer": "Autoregressive models learn next-element probabilities and generate sequentially.",
+    "source": "Lecture 16",
+    "practice": [],
+    "context": "GANs learn from a discriminator and generate through a latent-code network. VAEs learn reconstruction plus latent regularization and have an encoder for existing inputs. GAN/VAE generation can use one feed-forward pass; exact likelihood is generally harder for them than autoregressive evaluation."
+  }
+]
