@@ -7,6 +7,7 @@ const diagrams = {
   'L12-07': { rows: [['Shifted target vectors → Masked self-attention'], ['→ Cross-attention → Feed-forward'], ['Encoder outputs provide cross-attention keys and values.', 'Residual connections and normalization surround the sublayers.']] },
   'L14-13': { rows: [['Question → Retriever → Relevant document passages'], ['Question + passages → Language model → Answer']] },
   'L15-21': { rows: [['Horse image x → G → Zebra version → F → Recovered horse'], ['Compare recovered horse with original x.', 'Zebra discriminator judges G output; horse discriminator judges F output.'], ['Reverse cycle: zebra y → F → Horse version → G → Recovered zebra']] },
+  'L15-28': { rows: [] },
   'L16-01': { rows: [['Input x → Encoder → Code z → Decoder → Reconstruction x̂'], ['Compare x̂ with x; update encoder and decoder.']] }
 };
 // Semantic HTML diagrams wrap on narrow screens and remain readable to screen readers.
@@ -16,6 +17,33 @@ export function diagramFor(id) {
   const figure = document.createElement('figure');
   figure.className = 'diagram';
   const caption = document.createElement('figcaption'); caption.textContent = 'Architecture'; figure.append(caption);
+  if (id === 'L15-28') {
+    caption.textContent = 'Receptive field · width 2, stride 1';
+    const wrapper = document.createElement('div');
+    // Trace all distinct input ancestors of one top unit. Shared nodes count once.
+    let svg = '<svg viewBox="0 0 660 385" role="img" aria-label="Four dilation-one convolution layers connect one top unit to five distinct original inputs. Each layer adds one input to the receptive field.">';
+    for (let row = 0; row < 5; row++) {
+      const count = row + 1, y = 42 + row * 70;
+      const x = index => 390 - row * 43 + index * 86;
+      svg += `<text x="16" y="${y + 5}" class="layer-label">${row === 4 ? 'Original inputs' : `Layer ${4 - row}`}</text>`;
+      if (row < 4) for (let i = 0; i < count; i++) {
+        for (const dx of [-43, 43]) svg += `<line class="connection" x1="${x(i)}" y1="${y + 10}" x2="${x(i) + dx}" y2="${y + 60}"/>`;
+      }
+      for (let i = 0; i < count; i++) {
+        svg += `<circle class="unit" cx="${x(i)}" cy="${y}" r="10"/>`;
+        if (row === 4) svg += `<text text-anchor="middle" x="${x(i)}" y="${y + 30}" class="input-label">${['xₜ₋₄','xₜ₋₃','xₜ₋₂','xₜ₋₁','xₜ'][i]}</text>`;
+      }
+    }
+    svg += '</svg>';
+    wrapper.innerHTML = svg;
+    figure.append(wrapper);
+    const note = document.createElement('p'); note.className = 'diagram-note';
+    note.textContent = 'Count original positions once, even when several paths reach them.'; figure.append(note);
+    for (const text of ['Dilation 1, 1, 1, 1: start at 1 → 2 → 3 → 4 → 5 inputs', 'Dilation 1, 2, 4, 8: start at 1 → 2 → 4 → 8 → 16 inputs']) {
+      const row = document.createElement('p'); row.className = 'diagram-row'; row.textContent = text; figure.append(row);
+    }
+    return figure;
+  }
   if (id === 'L10-02') {
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `<svg viewBox="0 0 650 285" role="img" aria-label="Rolled RNN with a recurrent loop, and three unrolled uses of the same recurrent weights">

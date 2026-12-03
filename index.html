@@ -15,28 +15,30 @@
 <main class="content">
   <header><div><h1>NNDL final review</h1><p>Lectures 10–16</p></div><span id="total" class="metadata"></span></header>
   <section class="filters" aria-label="Filter cards">
-    <label>Lecture<select id="lecture"><option value="all">All lectures</option></select></label>
-    <label>Type<select id="type"><option value="all">All types</option><option>Recall</option><option>Explain</option><option>Draw</option><option>Calculate</option><option>Apply</option></select></label>
+    <label class="lecture-filter">Lecture<select id="lecture"><option value="all">All lectures</option></select></label>
+    <label class="practice-filter">Practice question<select id="practice"><option value="all">All questions</option></select></label>
+    <label class="type-filter">Type<select id="type"><option value="all">All types</option><option>Recall</option><option>Explain</option><option>Draw</option><option>Calculate</option><option>Apply</option></select></label>
     <label class="search-label">Search<input id="search" type="search" placeholder="Search questions and answers" autocomplete="off"></label>
     <label class="priority-filter"><input id="priority-only" type="checkbox"> Prioritized only <span id="priority-count">0</span></label>
   </section>
   <p id="storage-message" role="status" hidden></p>
   <section id="browse" aria-label="All matching cards">
-    <div class="deck-controls"><span id="count" class="metadata" aria-live="polite"></span><div><button id="reset-order">Lecture order</button><button id="shuffle">Shuffle</button></div></div>
+    <div class="deck-controls"><span id="count" class="metadata" aria-live="polite"></span><div class="button-group"><button id="reset-order">Lecture order</button><button id="shuffle">Shuffle</button><button id="start-review" class="primary">Study these cards</button></div></div>
     <div id="grid" class="card-grid"></div>
   </section>
   <section id="review" hidden aria-label="Focused review">
-    <div class="review-top"><button id="all-cards">All cards</button><span id="position" class="metadata"></span></div>
+    <div class="review-top"><button id="all-cards">Back to cards</button><label class="jump-label">Jump to card <select id="jump"></select></label><span id="position" class="metadata" aria-live="polite"></span></div>
     <article class="review-card">
       <div class="card-heading"><span id="source" class="metadata"></span><button id="priority" class="priority-button" aria-pressed="false">Prioritize</button></div>
+      <p id="practice-links" class="practice-reference" hidden></p>
       <h2 id="question" tabindex="-1"></h2>
       <div id="setup" class="setup" hidden></div>
       <button id="hint-button" class="text-button" hidden aria-expanded="false">Show hint</button>
       <div id="hint" class="hint" hidden></div>
       <div id="answer" class="answer-zone" aria-live="polite"></div>
-      <button id="reveal" class="primary">Reveal answer</button>
+      <div class="answer-controls"><button id="reveal" class="primary">Reveal answer</button><button id="full-answer" hidden>Reveal full answer</button><button id="hide-answer" hidden>Hide answer</button></div>
     </article>
-    <nav class="review-controls" aria-label="Review navigation"><button id="previous">Previous</button><span class="metadata keyboard">Left / right: navigate · Space: reveal · P: prioritize</span><button id="next" class="primary">Next</button></nav>
+    <nav class="review-controls" aria-label="Review navigation"><button id="previous">Previous</button><span class="metadata keyboard">← / → navigate · Space reveal · P prioritize · Esc cards</span><button id="next" class="primary">Next</button></nav>
   </section>
   <section id="empty" class="empty" hidden><h2>No matching cards</h2><p>Change the filters, or return to the complete deck.</p><button id="clear-filters">Show all cards</button></section>
   <p id="error" role="alert" hidden></p>

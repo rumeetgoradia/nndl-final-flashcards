@@ -7,9 +7,9 @@ const cards = JSON.parse(fs.readFileSync(new URL('../cards.json', import.meta.ur
 const inventory = fs.readFileSync(new URL('../docs/inventory.md', import.meta.url), 'utf8');
 const katexScope = {}; vm.runInNewContext(fs.readFileSync(new URL('../vendor/katex/katex.min.js', import.meta.url), 'utf8'), katexScope);
 const ids = new Set(cards.map(c => c.id));
-test('all 168 inventory IDs have finished card content', () => {
+test('all 174 inventory IDs have finished card content', () => {
   const expected = [...inventory.matchAll(/^- \*\*(L\d{2}-\d{2}) ·/gm)].map(m => m[1]);
-  assert.equal(cards.length, 168); assert.equal(ids.size, 168);
+  assert.equal(cards.length, 174); assert.equal(ids.size, 174);
   assert.deepEqual(cards.map(c => c.id), expected);
   for (const c of cards) { assert.ok(c.question.length > 10); assert.ok(c.answer.length > 30); assert.ok(c.source); if (c.type === 'Calculate') { assert.ok(c.setup, c.id); assert.ok(c.hint, c.id); } }
 });
@@ -36,6 +36,19 @@ test('filters combine lecture, type, search, and priority', () => {
   assert.deepEqual(filterCards(cards,{lecture:'10',type:'Calculate',query:'zero input',onlyPriority:true},priorities).map(c=>c.id),['L10-20']);
   assert.equal(filterCards(cards,{query:'impossible-word-xyz'}).length,0);
 });
+test('practice filter matches whole question numbers and combines with other filters', () => {
+  const q1 = filterCards(cards, {practice:'1'});
+  assert.ok(q1.length > 0);
+  assert.ok(q1.every(c => c.practice.some(ref => /^1[a-d]$/.test(ref))));
+  assert.ok(!q1.some(c => c.practice.includes('10a')));
+  assert.deepEqual(filterCards(cards,{practice:'4',lecture:'16',query:'L16-25'}).map(c=>c.id),['L16-25']);
+  assert.equal(filterCards(cards,{practice:'4',lecture:'10'}).length,0);
+});
+test('search includes supporting context and stable card IDs', () => {
+  assert.deepEqual(filterCards(cards,{query:'L15-28'}).map(c=>c.id),['L15-28']);
+  const example = [{id:'sample',lecture:16,type:'Recall',question:'Question',answer:'Answer',source:'Source',practice:[],context:'Unique supporting phrase'}];
+  assert.equal(filterCards(example,{query:'unique supporting phrase'}).length,1);
+});
 test('priority survives serialization, reorder, and wording changes', () => {
   let value; const storage={getItem:()=>value,setItem:(_k,v)=>{value=v;}};
   let p=togglePriority(new Set(),'L10-20'); assert.ok(savePriorities(storage,p));
@@ -59,5 +72,5 @@ test('removing a current priority moves to its successor and handles the final c
 });
 test('shuffle preserves IDs without mutating the source deck', () => {
   const before=cards.map(c=>c.id); const next=shuffle(cards,()=>0.1);
-  assert.deepEqual(cards.map(c=>c.id),before); assert.equal(new Set(next.map(c=>c.id)).size,168);
+  assert.deepEqual(cards.map(c=>c.id),before); assert.equal(new Set(next.map(c=>c.id)).size,cards.length);
 });

@@ -1,12 +1,12 @@
 # Final exam flashcard scope
 
-Build an elementary, self-contained study deck for the December 3 exam, using the professor's December 1 outline and every subpart of the practice exam. The proposed [inventory](inventory.md) contains 168 cards across Lectures 10–16. The local repository now includes the authored cards and static review app. Publication uses the user-provided repository remote.
+Build an elementary, self-contained study deck for the December 3 exam, using the professor's December 1 outline and every subpart of the practice exam. The proposed [inventory](inventory.md) contains 174 cards across Lectures 10–16. The local repository now includes the authored cards and static review app. Publication uses the user-provided repository remote.
 
 ## Content and teaching style
 
 Use the elementary framing established in the revised GAN and VAE guides throughout the remaining session. Start with what a model receives, what it produces, and what training changes. Introduce vocabulary through a concrete example before relying on notation. Prefer handwritten digits, short sentences, small vectors, and scalar calculations.
 
-Each recall card asks one main question and reveals a short direct answer, usually one to three sentences. A separate “More context” reveal can explain the reason or give an example. Comparison cards may cover two related ideas when the distinction is the learning goal. Avoid unnecessary jargon, cute headings, preambles, and em dashes.
+Each recall card asks one main question and reveals a short direct answer, usually one to three sentences. Supporting context is displayed below the complete revealed answer; essential exam facts belong in the main answer. Comparison cards may cover two related ideas when the distinction is the learning goal. Avoid unnecessary jargon, cute headings, preambles, and em dashes.
 
 Each problem card includes all givens, a single clear task, and a hidden hint followed by a short worked solution. Explain one mathematical step at a time. Do not reveal the solution on the front. Drawing cards ask the student to sketch first and then reveal a small labeled diagram. There is no need for an in-app drawing canvas.
 
