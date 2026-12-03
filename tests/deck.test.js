@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import { filterCards, readPriorities, savePriorities, togglePriority, nextAfterRemoval, shuffle, STORAGE_KEY } from '../deck.js';
+import { MATH_PATTERN, parseRichText, plainText, safeUrl } from '../rich-text.js';
 const cards = JSON.parse(fs.readFileSync(new URL('../cards.json', import.meta.url)));
 const inventory = fs.readFileSync(new URL('../docs/inventory.md', import.meta.url), 'utf8');
 const katexScope = {}; vm.runInNewContext(fs.readFileSync(new URL('../vendor/katex/katex.min.js', import.meta.url), 'utf8'), katexScope);
@@ -21,10 +22,35 @@ test('every practice subpart is represented in the inventory crosswalk', () => {
   counts.forEach((n,i) => { for (let j=0;j<n;j++) assert.ok(alignments.has(`${i+1}${String.fromCharCode(97+j)}`), `${i+1}${String.fromCharCode(97+j)}`); });
 });
 test('all math is syntactically valid KaTeX', () => {
-  for (const c of cards) for (const text of [c.question,c.answer,c.setup || '',c.context || '',...(c.steps || [])]) {
-    const equations = [...text.matchAll(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g)];
-    for (const match of equations) assert.doesNotThrow(() => katexScope.katex.renderToString(match[1] || match[2], {throwOnError:true,trust:false}), c.id);
+  for (const c of cards) for (const text of [c.question,c.answer,c.setup || '',c.hint || '',c.context || '',...(c.steps || [])]) {
+    const equations = [...text.matchAll(MATH_PATTERN)];
+    for (const match of equations) assert.doesNotThrow(() => katexScope.katex.renderToString(match[1] ?? match[2] ?? match[3] ?? match[4], {throwOnError:true,trust:false}), c.id);
     assert.equal((text.match(/\$/g)||[]).length % 2, 0, c.id);
+  }
+});
+test('rich text preserves math inside emphasis and lists without parsing formula underscores', () => {
+  const blocks = parseRichText('**Given:** $Q,K$\n\n- First $h_t$\n- Second *value*\n\n$$QK^\\top\\nV$$');
+  assert.equal(blocks[0].children[0].type,'strong');
+  assert.equal(blocks[1].type,'list');
+  assert.equal(blocks[1].items[0][1].value,'h_t');
+  assert.equal(blocks[2].children[0].display,true);
+  assert.deepEqual(parseRichText('\\(x_1\\) and \\[x_2\\]')[0].children.filter(n=>n.type==='math').map(n=>n.display),[false,true]);
+});
+test('rich text treats raw HTML as text and rejects executable link/image URLs', () => {
+  assert.equal(parseRichText('<img src=x onerror=alert(1)>')[0].children[0].type,'text');
+  for (const url of ['javascript:alert','data:text/html,test','file:///etc/passwd']) assert.equal(safeUrl(url),null);
+  assert.equal(safeUrl('assets/vae-forward.svg'),'assets/vae-forward.svg');
+  assert.equal(parseRichText('![Diagram](assets/vae-forward.svg)')[0].children[0].type,'image');
+});
+test('native jump labels and search have readable math without authoring delimiters', () => {
+  assert.equal(plainText('**Shapes:** $\\phi(Q)$ and $n\\times d$'),'Shapes: φ(Q) and n× d');
+  assert.ok(filterCards(cards,{query:'φ(Q)'}).some(c=>c.id==='L13-02'));
+});
+test('all authored image assets exist and all displayed fields keep math inside delimiters', () => {
+  for (const c of cards) for (const text of [c.question,c.answer,c.setup || '',c.hint || '',c.context || '',...(c.steps || [])]) {
+    for (const m of text.matchAll(/!\[[^\]]*\]\((assets\/[^)]+)\)/g)) assert.ok(fs.existsSync(new URL('../'+m[1],import.meta.url)),c.id);
+    const prose = text.replace(MATH_PATTERN,'');
+    assert.ok(!/[₀-₉ᵀ²μσελφ×]|\bO\([^)]+\)/.test(prose),c.id+': '+prose);
   }
 });
 test('drawing cards have diagram implementations', () => {

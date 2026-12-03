@@ -1,3 +1,4 @@
+import { renderRichText, plainText } from './rich-text.js';
 import { filterCards, readPriorities, savePriorities, togglePriority, nextAfterRemoval, shuffle } from './deck.js';
 import { diagramFor } from './diagrams.js';
 
@@ -6,18 +7,8 @@ const titles = { 10: 'RNNs and memory', 11: 'Attention', 12: 'Transformers', 13:
 const practiceTitles = ['GAN losses', 'RNN gradients', 'Attention and language models', 'VAEs', 'Linear attention', 'Model adaptation', 'Mixture of experts', 'Conditional GANs', 'Sparse autoencoders', 'Causal convolution'];
 const state = { cards: [], order: [], deck: [], priorities: new Set(), currentId: null, revealed: 0, hint: false };
 let storage;
-function math(root, text) {
-  root.replaceChildren();
-  const parts = text.split(/(\$\$[\s\S]+?\$\$|\$[^$\n]+?\$)/g);
-  for (const part of parts) {
-    if (part.startsWith('$')) {
-      const display = part.startsWith('$$');
-      const node = document.createElement('span'); node.className = display ? 'math-display' : 'math-inline';
-      try { node.innerHTML = window.katex.renderToString(part.slice(display ? 2 : 1, display ? -2 : -1), { throwOnError: true, displayMode: display, trust: false }); }
-      catch (error) { node.textContent = part; showError('A formula could not be rendered. '+error.message); }
-      root.append(node);
-    } else root.append(document.createTextNode(part));
-  }
+function rich(root, text, inlineOnly = false) {
+  renderRichText(root, text, {inlineOnly, onError:showError});
 }
 function node(tag, cls, text) {
   const el = document.createElement(tag); if (cls) el.className = cls; if (text !== undefined) el.textContent = text; return el;
@@ -55,8 +46,9 @@ function renderGrid() {
   for (const c of state.deck) {
     const article = node('article', 'grid-card'); article.dataset.id = c.id;
     const openButton = node('button', 'open-card'); openButton.type = 'button';
+    openButton.setAttribute('aria-label', `Lecture ${c.lecture} · ${c.type} · ${plainText(c.question)}`);
     openButton.append(node('span', 'metadata', `Lecture ${c.lecture} · ${c.type}`));
-    const q = node('span', 'question-text'); math(q, c.question); openButton.append(q);
+    const q = node('span', 'question-text'); rich(q, c.question, true); openButton.append(q);
     if (c.practice.length) openButton.append(node('span', 'practice-reference', `Practice ${c.practice.join(', ')}`));
     openButton.addEventListener('click', () => open(c.id));
     const bottom = node('div', 'grid-bottom'); bottom.append(node('span', 'metadata', c.id), priorityButton(c));
@@ -73,28 +65,28 @@ function renderReview(c) {
   $('#position').textContent = `${i + 1} / ${state.deck.length}`;
   const jump = $('#jump'); jump.replaceChildren();
   for (const [index, card] of state.deck.entries()) {
-    const option = node('option', '', `${index + 1}. ${card.id} · ${card.question}`);
+    const option = node('option', '', `${index + 1}. ${card.id} · ${plainText(card.question)}`);
     option.value = card.id; jump.append(option);
   }
   jump.value = c.id;
   $('#practice-links').hidden = !c.practice.length;
   $('#practice-links').textContent = c.practice.length ? `Practice exam · ${c.practice.join(', ')}` : '';
-  math($('#question'), c.question);
+  rich($('#question'), c.question, true);
   $('#setup').hidden = !c.setup;
-  if (c.setup) { const label = node('strong', '', 'Setup'); const text = node('div'); math(text, c.setup); $('#setup').replaceChildren(label, text); }
+  if (c.setup) { const label = node('strong', '', 'Setup'); const text = node('div'); rich(text, c.setup); $('#setup').replaceChildren(label, text); }
   $('#hint-button').hidden = !c.hint; $('#hint-button').textContent = state.hint ? 'Hide hint' : 'Show hint'; $('#hint-button').setAttribute('aria-expanded', String(state.hint));
   $('#hint').hidden = !c.hint || !state.hint;
-  if (c.hint && state.hint) math($('#hint'), c.hint);
+  if (c.hint && state.hint) rich($('#hint'), c.hint);
   const old = $('#priority'); const p = priorityButton(c); p.id = 'priority'; old.replaceWith(p);
   const area = $('#answer'); area.replaceChildren();
   const steps = c.steps || [c.answer];
   for (let j = 0; j < state.revealed; j++) {
     const block = node('div', 'answer-block'); block.append(node('strong', '', steps.length > 1 ? `Step ${j + 1}` : 'Answer'));
-    const text = node('div'); math(text, steps[j]); block.append(text); area.append(block);
+    const text = node('div'); rich(text, steps[j]); block.append(text); area.append(block);
   }
   if (state.revealed >= steps.length && c.context) {
     const context = node('div', 'context'); context.append(node('strong', '', 'Why / example'));
-    const text = node('div'); math(text, c.context); context.append(text); area.append(context);
+    const text = node('div'); rich(text, c.context); context.append(text); area.append(context);
   }
   if (state.revealed >= steps.length && c.diagram) { const diagram = diagramFor(c.diagram); if (diagram) area.append(diagram); }
   $('#reveal').hidden = state.revealed >= steps.length;

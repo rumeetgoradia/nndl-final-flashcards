@@ -1,7 +1,16 @@
+import { plainText } from './rich-text.js';
 export const STORAGE_KEY = 'nndl-final-flashcards:priority:v1';
 export function filterCards(cards, { lecture = 'all', practice = 'all', type = 'all', query = '', onlyPriority = false } = {}, priorities = new Set()) {
   const q = query.trim().toLocaleLowerCase();
-  return cards.filter(c => (lecture === 'all' || c.lecture === Number(lecture)) && (practice === 'all' || c.practice.some(ref => parseInt(ref, 10) === Number(practice))) && (type === 'all' || c.type === type) && (!onlyPriority || priorities.has(c.id)) && (!q || [c.id, c.question, c.answer, c.setup || '', c.context || '', c.source, ...(c.steps || []), ...c.practice].join(' ').toLocaleLowerCase().includes(q)));
+  return cards.filter(c => {
+    if (lecture !== 'all' && c.lecture !== Number(lecture)) return false;
+    if (practice !== 'all' && !c.practice.some(ref => parseInt(ref, 10) === Number(practice))) return false;
+    if (type !== 'all' && c.type !== type) return false;
+    if (onlyPriority && !priorities.has(c.id)) return false;
+    if (!q) return true;
+    const text = [c.id, c.question, c.answer, c.setup || '', c.hint || '', c.context || '', c.source, ...(c.steps || []), ...c.practice].join(' ');
+    return `${text} ${plainText(text)}`.toLocaleLowerCase().includes(q);
+  });
 }
 export function readPriorities(storage, validIds) {
   try {

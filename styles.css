@@ -69,8 +69,10 @@ header p { font-size: 14px; color: var(--muted); margin: 5px 0 0; }
 .deck-controls { margin-bottom: 16px; flex-wrap: wrap; }
 .button-group, .answer-controls { display: flex; flex-wrap: wrap; gap: 8px; }
 .card-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,270px),1fr)); gap: 12px; }
-.grid-card { border: 1px solid var(--border); border-radius: 6px; min-width: 0; display: flex; flex-direction: column; }
+.grid-card { background: #fff; border: 1px solid var(--border); border-radius: 6px; min-width: 0; display: flex; flex-direction: column; }
 .open-card { display: flex; flex-direction: column; gap: 12px; flex: 1; border: 0; border-radius: 5px; background: transparent; text-align: left; padding: 16px; min-height: 150px; }
+.grid-card:hover { background: #f5f6f7; border-color: #b9bec3; }
+.open-card:hover { background: transparent; }
 .question-text { font-size: 16px; font-weight: 550; line-height: 1.55; overflow-wrap: anywhere; }
 .grid-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 16px 16px; }
 .priority-button { font-size: 14px; padding: 8px 12px; flex-shrink: 0; }
@@ -99,7 +101,6 @@ header p { font-size: 14px; color: var(--muted); margin: 5px 0 0; }
 .empty { text-align: center; padding: 50px 16px; }
 .empty h2 { font-size: 21px; }
 .empty p { color: var(--muted); }
-.math-inline { display: inline-block; max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .math-display { display: block; overflow-x: auto; margin: 12px 0; }
 .katex { font-size: 1.05em; }
 .diagram { margin: 20px 0; }
@@ -150,3 +151,18 @@ footer { font-size: 13px; color: var(--muted); border-top: 1px solid #e1e3e5; ma
   .diagram .layer-label, .diagram .input-label { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+/* Inline formulas share the surrounding text baseline; display formulas scroll locally. */
+.math-inline { display: inline; vertical-align: baseline; overflow: visible; }
+.math-display { display: block; max-width: 100%; overflow-x: auto; padding-block: 4px; }
+.math-display .katex-display { margin: 0; }
+.rich-text { min-width: 0; }
+div.rich-text { overflow-x: auto; }
+.rich-text p { margin: 0 0 12px; }
+.rich-text p:last-child { margin-bottom: 0; }
+.rich-text ul, .rich-text ol { margin: 0 0 12px; padding-left: 24px; }
+.rich-text li + li { margin-top: 6px; }
+.rich-text strong { display: inline; font: inherit; font-weight: 650; color: inherit; margin: 0; }
+.rich-text code { font-size: .9em; background: #edf0f3; border-radius: 3px; padding: 1px 4px; }
+.rich-text a { color: #315b86; text-underline-offset: 3px; }
+.card-image { display: block; max-width: 100%; height: auto; max-height: 520px; margin: 16px auto; }
+.image-fallback { display: block; color: #783c18; padding: 12px; border: 1px solid #dfc5ae; }

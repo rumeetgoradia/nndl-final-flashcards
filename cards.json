@@ -69,7 +69,7 @@
     "answer": "$h_1=2$, $h_2=2$, and $h_3=0$. At each step, first multiply the previous state by 0.5, then add the current input.",
     "source": "Lecture 10",
     "practice": [],
-    "setup": "Let h₀=0 and hₜ=0.5hₜ₋₁+xₜ. Inputs are 2, 1, −1.",
+    "setup": "Let $h_0=0$ and $h_t=0.5h_{t-1}+x_t$. Inputs are $2,1,-1$.",
     "hint": "Use the state you just calculated as the next step’s previous state.",
     "steps": [
       "$h_1=2$, $h_2=2$, and $h_3=0$.",
@@ -223,13 +223,13 @@
     "id": "L10-21",
     "lecture": 10,
     "type": "Calculate",
-    "question": "Extend the supplied zero-input gradient product to T states; find the boundary between shrinking and growing.",
+    "question": "Extend the zero-input gradient product to $T$ states. Where is the boundary between shrinking and growing?",
     "answer": "There are $T-1$ recurrent transitions, giving $(2\\lambda)^{T-1}$. With positive $\\lambda$, the boundary is $\\lambda=1/2$: smaller values shrink and larger values grow at this zero-input operating point.",
     "source": "Lecture 10 · Practice 2c",
     "practice": [
       "2c"
     ],
-    "setup": "At zero input, every recurrent derivative factor is 2λ. There are T states and λ>0.",
+    "setup": "At zero input, every recurrent derivative factor is $2\\lambda$. There are $T$ states and $\\lambda>0$.",
     "hint": "Count transitions between the first and final states, then compare the repeated factor with 1.",
     "steps": [
       "There are $T-1$ recurrent transitions, giving $(2\\lambda)^{T-1}$.",
@@ -240,7 +240,7 @@
     "id": "L10-22",
     "lecture": 10,
     "type": "Recall",
-    "question": "What does a derivative or Jacobian measure in the supplied scalar RNN problem? Why are there T−1 recurrent factors?",
+    "question": "What does a derivative or Jacobian measure in the supplied scalar RNN problem? Why are there $T-1$ recurrent factors?",
     "answer": "It measures how a small change in one state affects a later state. Moving from state 1 to state $T$ crosses $T-1$ transitions, so the chain rule multiplies $T-1$ factors. In this scalar example the Jacobian is just one derivative.",
     "source": "Lecture 10",
     "practice": [
@@ -257,7 +257,7 @@
     "answer": "The norm is $\\sqrt{6^2+8^2}=10$. Multiply the whole vector by $5/10$, giving $(3,4)$. Scaling all entries together preserves its direction.",
     "source": "Lecture 10",
     "practice": [],
-    "setup": "Gradient g=(6,8). Cap its Euclidean norm at 5.",
+    "setup": "Gradient $g=(6,8)$. Cap its Euclidean norm at $5$.",
     "hint": "Find the norm, then scale every coordinate by threshold/norm if needed.",
     "steps": [
       "The norm is $\\sqrt{6^2+8^2}=10$.",
@@ -295,7 +295,7 @@
     "id": "L10-27",
     "lecture": 10,
     "type": "Apply",
-    "question": "Interpret forget/input gate settings (1,0), (0,1), (0,0), and (1,1), given a candidate memory update.",
+    "question": "Interpret forget/input gate pairs $(1,0)$, $(0,1)$, $(0,0)$, and $(1,1)$, given a candidate memory update.",
     "answer": "$(1,0)$ keeps old memory; $(0,1)$ replaces it with the candidate; $(0,0)$ clears it; $(1,1)$ adds the candidate to the old memory. These describe the cell update $c_t=f_tc_{t-1}+i_t\\tilde c_t$ for the stated limiting cases.",
     "source": "Lecture 10",
     "practice": [],
@@ -351,7 +351,7 @@
     "id": "L10-33",
     "lecture": 10,
     "type": "Apply",
-    "question": "For y=F(x)+x, evaluate the output when F(x)=0; explain the more direct gradient route and why branch gradients add.",
+    "question": "For $y=F(x)+x$, evaluate the output when $F(x)=0$. Why do gradients from the two branches add?",
     "answer": "If $F(x)=0$, then $y=x$. The identity branch gives a direct route through the block. Backpropagation adds the contributions from the identity branch and the $F$ branch because both affect the same input.",
     "source": "Lecture 10",
     "practice": []
@@ -616,7 +616,7 @@
     "id": "L12-03",
     "lecture": 12,
     "type": "Calculate",
-    "question": "With a row-per-token convention, determine Q, K, V, score, weight, and output shapes for supplied sequence lengths and widths.",
+    "question": "With a row-per-token convention, determine $Q,K,V$, score, weight, and output shapes for supplied sequence lengths and widths.",
     "answer": "$Q:3\\times4$, $K:5\\times4$, $V:5\\times6$. Scores and weights are $3\\times5$; the result is $3\\times6$. Each of the three queries retrieves one 6-coordinate vector.",
     "source": "Lecture 12",
     "practice": [],
@@ -645,7 +645,7 @@
     "source": "Lecture 12",
     "practice": [],
     "setup": "Source “cats sleep”; shifted decoder input “<start> les chats”, predicting “les chats dorment”.",
-    "hint": "Name the source sequence and target-side sequence before assigning Q/K/V."
+    "hint": "Name the source sequence and target-side sequence before assigning $Q,K,V$."
   },
   {
     "id": "L12-06",
@@ -808,7 +808,7 @@
     "practice": [
       "3c"
     ],
-    "setup": "Sequence length changes from n to 2n; representation width is fixed. Standard pairwise attention is materialized.",
+    "setup": "Sequence length changes from $n$ to $2n$; representation width stays fixed. Standard pairwise attention is materialized.",
     "hint": "Count query/key pairs before and after doubling.",
     "steps": [
       "The number of pairs grows from $n^2$ to $(2n)^2=4n^2$.",
@@ -871,7 +871,7 @@
     "lecture": 12,
     "type": "Apply",
     "question": "With a key/value cache, why does generating a token still cost more as a Transformer prefix grows, unlike an RNN?",
-    "answer": "The cache avoids recomputing earlier keys and values, but each new query still attends to those earlier entries. With prefix length n and fixed model dimensions, that attention costs O(n) per token. An RNN updates a fixed-size state in O(1) with respect to n. Neither can generate the unknown future tokens all at once.",
+    "answer": "The cache avoids recomputing earlier keys and values, but each new query still attends to those earlier entries. With prefix length n and fixed model dimensions, that attention costs $O(n)$ per token. An RNN updates a fixed-size state in $O(1)$ with respect to n. Neither can generate the unknown future tokens all at once.",
     "practice": [
       "3c"
     ],
@@ -881,7 +881,7 @@
     "id": "L13-01",
     "lecture": 13,
     "type": "Explain",
-    "question": "Why can computing Q(K-transpose V) avoid an n-by-n intermediate? First compare the groupings without softmax.",
+    "question": "Why can computing $Q(K^\\top V)$ avoid an $n\\times n$ intermediate? Compare groupings without softmax.",
     "answer": "Compute $K^TV$ first: an $n\\times d$ sequence becomes a $d\\times d$ summary. Each query then reads that summary. Computing $QK^T$ first instead creates $n\\times n$ pairwise scores. This regrouping applies to the linear products, not ordinary softmax.",
     "source": "Lecture 13",
     "practice": [
@@ -892,13 +892,13 @@
     "id": "L13-02",
     "lecture": 13,
     "type": "Calculate",
-    "question": "In the practice exam's element-wise feature-map setting, find the four requested linear-attention shapes. Treat the feature map as a supplied shape-preserving operation.",
+    "question": "Find the shapes of $\\phi(Q)$, $\\phi(K)$, $\\phi(K)^\\top V$, and the final linear-attention output.",
     "answer": "An element-wise map leaves dimensions unchanged: $\\phi(Q)$ and $\\phi(K)$ are $n\\times d$. The summary $\\phi(K)^TV$ is $d\\times d$, and the final output is $n\\times d$.",
     "source": "Lecture 13 · Practice 5a",
     "practice": [
       "5a"
     ],
-    "setup": "Q, K, V each have shape n×d. The supplied feature map φ acts element-wise, so it preserves shape. Group as φ(Q)[φ(K)ᵀV].",
+    "setup": "**Given:** $Q,K,V\\in\\mathbb R^{n\\times d}$.\n\nThe feature map $\\phi$ acts **element-wise**, so it preserves shape.\n\nCompute the inner product first:\n\n$$\\operatorname{LinAtt}(Q,K,V)=\\phi(Q)\\bigl(\\phi(K)^\\top V\\bigr).$$",
     "hint": "Read the inner product first and match its contracted dimensions.",
     "steps": [
       "An element-wise map leaves dimensions unchanged: $\\phi(Q)$ and $\\phi(K)$ are $n\\times d$.",
@@ -915,8 +915,8 @@
     "practice": [
       "5b"
     ],
-    "setup": "Q, K, V are n×d. The shape-preserving map φ is given. Compute φ(Q)[φ(K)ᵀV] using ordinary dense matrix multiplication.",
-    "hint": "Multiplying a×b by b×c takes order abc work.",
+    "setup": "$Q,K,V$ each have shape $n\\times d$. The map $\\phi$ preserves shape.\n\nCompute $\\phi(Q)\\bigl(\\phi(K)^\\top V\\bigr)$ using ordinary dense matrix multiplication.",
+    "hint": "Multiplying an $a\\times b$ matrix by a $b\\times c$ matrix takes $O(abc)$ work.",
     "steps": [
       "The summary multiplication costs order $nd^2$; using it for all queries costs another order $nd^2$.",
       "Together the scaling is $O(nd^2)$, rather than $O(n^2d)$ for the pairwise attention part."
@@ -932,8 +932,8 @@
     "practice": [
       "5c"
     ],
-    "setup": "Q, K, V and the output are n×d. The attention summary is computed as KᵀV, or the same product with supplied shape-preserving maps. Ignore other layers.",
-    "hint": "Count the d×d summary separately from all n×d arrays.",
+    "setup": "$Q,K,V$ and the output have shape $n\\times d$. Compute the summary $K^\\top V$, or the same product with shape-preserving feature maps. Ignore other layers.",
+    "hint": "Count the $d\\times d$ summary separately from the $n\\times d$ arrays.",
     "steps": [
       "The summary itself uses $O(d^2)$ memory.",
       "If we also retain the full input/query/key/value/output arrays, memory is $O(nd+d^2)$. Do not call the entire batched calculation constant-memory just because its summary is fixed-size."
@@ -954,13 +954,13 @@
     "id": "L13-06",
     "lecture": 13,
     "type": "Calculate",
-    "question": "For two small supplied choices of n and d, compare n-squared-d work with n-d-squared work.",
+    "question": "Compare $n^2d$ and $nd^2$ for the supplied choices of $n$ and $d$.",
     "answer": "For $n=1000,d=32$: pairwise $n^2d=32,000,000$, linear $nd^2=1,024,000$. For $n=16,d=64$: pairwise 16,384, linear 65,536. These compare scaling terms, not complete runtime measurements.",
     "source": "Lecture 13",
     "practice": [
       "5d"
     ],
-    "setup": "Compare n²d with nd² for (n,d)=(1000,32) and (16,64). Ignore constant factors and other layers.",
+    "setup": "Compare $n^2d$ with $nd^2$ for $(n,d)=(1000,32)$ and $(16,64)$. Ignore constant factors and other layers.",
     "hint": "When n is smaller than d, linear attention’s n-scaling alone does not ensure lower work.",
     "steps": [
       "For $n=1000,d=32$: pairwise $n^2d=32,000,000$, linear $nd^2=1,024,000$.",
@@ -1142,7 +1142,7 @@
     "id": "L14-06",
     "lecture": 14,
     "type": "Recall",
-    "question": "Explain LoRA's W plus BA update: what stays frozen, and what is trained?",
+    "question": "Explain the LoRA update $W\\prime=W+BA$: what stays frozen, and what is trained?",
     "answer": "Freeze $W$ and train small factors $B$ and $A$, giving $W'=W+BA$. The original matrix stays fixed; the product supplies a learned correction with limited rank.",
     "source": "Lecture 14 · Practice 6b",
     "practice": [
@@ -1159,8 +1159,8 @@
     "practice": [
       "6b"
     ],
-    "setup": "W has shape 80×120. LoRA uses rank r=5 and W′=W+BA.",
-    "hint": "The inner adapter dimension is 5; BA must have W’s original shape.",
+    "setup": "$W$ has shape $80\\times120$. LoRA uses rank $r=5$ and $W\\prime=W+BA$.",
+    "hint": "The inner adapter dimension is $5$; $BA$ must have the same shape as $W$.",
     "steps": [
       "$B:80\\times5$ and $A:5\\times120$, so $BA:80\\times120$.",
       "Trainable entries are $400+600=1000$, compared with $80\\cdot120=9600$ for the full matrix."
@@ -1338,7 +1338,7 @@
     "answer": "For row order on a $2\\times2$ image, predicting bottom-left can use top-left and top-right. Bottom-right and bottom-left itself are not available as target information for that prediction.",
     "source": "Lecture 15",
     "practice": [],
-    "setup": "Use row order on a 2×2 image: top-left, top-right, bottom-left, bottom-right. Predict bottom-left.",
+    "setup": "Use row order on a $2\\times2$ image: top-left, top-right, bottom-left, bottom-right. Predict bottom-left.",
     "hint": "Only earlier values in the selected order are available."
   },
   {
@@ -1436,8 +1436,8 @@
     "practice": [
       "1b"
     ],
-    "setup": "Use Lᴅ=−log(r)−log(1−s). Compare (real r, generated s)=(0.9,0.1) with (0.1,0.9), using natural logs.",
-    "hint": "For the generated image, use 1−s in the discriminator loss.",
+    "setup": "Use $L_D=-\\log r-\\log(1-s)$, where $r$ is the real-image score and $s$ the generated-image score.\n\nCompare $(r,s)=(0.9,0.1)$ with $(r,s)=(0.1,0.9)$, using natural logs.",
+    "hint": "For the generated image, use $1-s$ in the discriminator loss.",
     "steps": [
       "For real 0.9 and generated 0.1, loss is $-2\\log0.9\\approx0.21$.",
       "Reversing the scores gives $-2\\log0.1\\approx4.61$. Correct confident classifications have the smaller loss."
@@ -1651,7 +1651,7 @@
     "answer": "The squared differences are $(1-0)^2=1$ and $(2-1)^2=1$. Their sum is 2. Compare corresponding coordinates, square each difference, then add.",
     "source": "Lecture 16",
     "practice": [],
-    "setup": "Input (1,2); reconstruction (0,1). Sum squared coordinate errors.",
+    "setup": "Input $x=(1,2)$; reconstruction $\\hat x=(0,1)$. Sum the squared coordinate errors.",
     "hint": "Do not square the total signed error; square each coordinate error first.",
     "steps": [
       "The squared differences are $(1-0)^2=1$ and $(2-1)^2=1$.",
@@ -1726,7 +1726,7 @@
     "lecture": 16,
     "type": "Apply",
     "question": "Trace one VAE forward pass and explain where randomness enters.",
-    "answer": "The encoder maps an input image to means and standard deviations defining a latent distribution. Sample a code from that distribution, then decode it into a reconstruction. For a fixed trained encoder, the same input gives the same distribution parameters, but random draws of the code can differ, producing different reconstructions. The code sampling makes the forward pass stochastic.",
+    "answer": "**Encode → sample → decode.**\n\nThe encoder maps an input image to means and standard deviations defining a latent distribution. Sample a code from that distribution, then decode it into a reconstruction. For a fixed trained encoder, the same input gives the same distribution parameters, but random draws of the code can differ, producing different reconstructions. The code sampling makes the forward pass stochastic.\n\n![VAE forward pass: the encoder predicts a distribution; a random code is sampled and passed to the decoder.](assets/vae-forward.svg)",
     "source": "Lecture 16 · Practice 4b",
     "practice": [
       "4b"
@@ -1742,7 +1742,7 @@
     "practice": [
       "4b"
     ],
-    "setup": "A scalar code uses z=μ+σε, with μ=1, σ=2, and sampled ε=0.5.",
+    "setup": "A scalar code uses $z=\\mu+\\sigma\\epsilon$, with $\\mu=1$, $\\sigma=2$, and sampled noise $\\epsilon=0.5$.",
     "hint": "Scale the noise, then shift it by the mean.",
     "steps": [
       "$z=\\mu+\\sigma\\epsilon=1+2(0.5)=2$.",
@@ -1830,7 +1830,7 @@
     "answer": "The halfway code is $((2+0)/2,(0+6)/2)=(1,3)$. Pass that code through the decoder. This interpolates codes, not pixel values directly.",
     "source": "Lecture 16",
     "practice": [],
-    "setup": "Endpoint codes are (2,0) and (0,6). Find the halfway code and explain how to obtain its image.",
+    "setup": "Endpoint codes are $(2,0)$ and $(0,6)$. Find the halfway code and explain how to obtain its image.",
     "hint": "Average corresponding code coordinates, then use the decoder.",
     "steps": [
       "The halfway code is $((2+0)/2,(0+6)/2)=(1,3)$.",

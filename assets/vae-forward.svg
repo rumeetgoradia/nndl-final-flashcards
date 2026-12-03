@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 460" role="img" aria-labelledby="title desc">
+  <title id="title">A VAE forward pass</title>
+  <desc id="desc">An input image goes through the encoder, which predicts a mean and spread. A random latent code is sampled, then passed into the decoder to produce a reconstruction. The same image gives the same distribution, but different draws can produce different reconstructions.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10" fill="#607080"/></marker></defs>
+  <rect width="450" height="460" rx="8" fill="#fff"/>
+  <g font-family="system-ui,sans-serif" text-anchor="middle" fill="#263442">
+    <g fill="#f5f8fa" stroke="#bcc3ca">
+      <rect x="120" y="14" width="300" height="48" rx="5"/>
+      <rect x="120" y="90" width="300" height="48" rx="5"/>
+      <rect x="120" y="166" width="300" height="64" rx="5"/>
+      <rect x="120" y="258" width="300" height="48" rx="5" fill="#edf2f6"/>
+      <rect x="120" y="334" width="300" height="48" rx="5"/>
+    </g>
+    <g font-size="22">
+      <text x="270" y="45">Input image</text><text x="270" y="121">Encoder</text>
+      <text x="270" y="193">Mean and spread</text><text x="270" y="218" font-size="17">define a latent distribution</text>
+      <text x="270" y="289">Sample a latent code</text><text x="270" y="365">Decoder</text>
+      <text x="270" y="430">Reconstruction</text>
+    </g>
+    <text x="50" y="275" font-size="18">Random</text><text x="50" y="298" font-size="18">noise</text>
+  </g>
+  <g stroke="#607080" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M270 62v25"/><path d="M270 138v25"/><path d="M270 230v25"/>
+    <path d="M270 306v25"/><path d="M270 382v23"/><path d="M85 282h31"/>
+  </g>
+</svg>

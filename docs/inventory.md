@@ -39,19 +39,19 @@ Types: **Recall** for terminology or a short fact; **Explain** for a causal expl
 - **L10-18 · Explain:** Why does truncation not guarantee that gradients cannot vanish or explode?
 - **L10-19 · Recall:** What are vanishing and exploding gradients, and how does each affect learning? [Practice 2a]
 - **L10-20 · Calculate:** Use the supplied scaled-tanh gradient formula at zero input for five states and two values of lambda. [Practice 2b]
-- **L10-21 · Calculate:** Extend the supplied zero-input gradient product to T states; find the boundary between shrinking and growing. [Practice 2c]
-- **L10-22 · Recall:** What does a derivative or Jacobian measure in the supplied scalar RNN problem? Why are there T−1 recurrent factors? [Practice 2b, 2c]
+- **L10-21 · Calculate:** Extend the zero-input gradient product to $T$ states. Where is the boundary between shrinking and growing? [Practice 2c]
+- **L10-22 · Recall:** What does a derivative or Jacobian measure in the supplied scalar RNN problem? Why are there $T-1$ recurrent factors? [Practice 2b, 2c]
 - **L10-23 · Calculate:** Clip a supplied gradient vector to a supplied norm threshold, preserving its direction.
 - **L10-24 · Explain:** What does clipping address, what does it not fix, and why can clipping reduce an update's size?
 - **L10-25 · Recall:** How do the LSTM cell state and hidden state differ?
 - **L10-26 · Recall:** What do the forget, input, and output gates each control?
-- **L10-27 · Apply:** Interpret forget/input gate settings (1,0), (0,1), (0,0), and (1,1), given a candidate memory update.
+- **L10-27 · Apply:** Interpret forget/input gate pairs $(1,0)$, $(0,1)$, $(0,0)$, and $(1,1)$, given a candidate memory update.
 - **L10-28 · Explain:** Are LSTM gates literally binary during ordinary training? What do the binary limiting cases help explain?
 - **L10-29 · Apply:** How can an LSTM retain cell memory while hiding it from the current hidden output?
 - **L10-30 · Explain:** Why does the additive cell-state path make long-range learning easier than repeatedly transforming a vanilla RNN state?
 - **L10-31 · Recall:** How does a GRU simplify an LSTM's states and gates?
 - **L10-32 · Explain:** How does the GRU update gate couple retaining old information with writing new information?
-- **L10-33 · Apply:** For y=F(x)+x, evaluate the output when F(x)=0; explain the more direct gradient route and why branch gradients add.
+- **L10-33 · Apply:** For $y=F(x)+x$, evaluate the output when $F(x)=0$. Why do gradients from the two branches add?
 - **L10-34 · Draw:** Draw a bidirectional RNN and show how its two hidden states are concatenated.
 - **L10-35 · Calculate:** Find the combined representation width from supplied forward and backward widths.
 - **L10-36 · Apply:** Use an ambiguous word in a sentence to explain when right-hand context helps, and why it is unavailable for ordinary next-token generation.
@@ -81,7 +81,7 @@ Types: **Recall** for terminology or a short fact; **Explain** for a causal expl
 
 - **L12-01 · Recall:** What does scaled dot-product attention compute, and what does each symbol in its supplied formula mean? [Practice 3a]
 - **L12-02 · Explain:** Why divide dot-product scores by the square root of key width?
-- **L12-03 · Calculate:** With a row-per-token convention, determine Q, K, V, score, weight, and output shapes for supplied sequence lengths and widths.
+- **L12-03 · Calculate:** With a row-per-token convention, determine $Q,K,V$, score, weight, and output shapes for supplied sequence lengths and widths.
 - **L12-04 · Recall:** What distinguishes self-attention from cross-attention?
 - **L12-05 · Apply:** For a source sentence and a shifted target sentence, identify the sequences supplying Q, K, and V in encoder self-attention, decoder self-attention, and cross-attention.
 - **L12-06 · Draw:** Draw a Transformer encoder block and label self-attention, feed-forward network, and residual connections.
@@ -108,12 +108,12 @@ Types: **Recall** for terminology or a short fact; **Explain** for a causal expl
 
 ## Lecture 13 Efficient attention and mixtures of experts
 
-- **L13-01 · Explain:** Why can computing Q(K-transpose V) avoid an n-by-n intermediate? First compare the groupings without softmax. [Practice 5a]
-- **L13-02 · Calculate:** In the practice exam's element-wise feature-map setting, find the four requested linear-attention shapes. Treat the feature map as a supplied shape-preserving operation. [Practice 5a]
+- **L13-01 · Explain:** Why can computing $Q(K^\top V)$ avoid an $n\times n$ intermediate? Compare groupings without softmax. [Practice 5a]
+- **L13-02 · Calculate:** Find the shapes of $\phi(Q)$, $\phi(K)$, $\phi(K)^\top V$, and the final linear-attention output. [Practice 5a]
 - **L13-03 · Calculate:** Derive linear attention's operation count from its two matrix products. [Practice 5b]
 - **L13-04 · Calculate:** Separate the fixed key/value summary size from storing all input/output arrays when stating linear-attention memory. [Practice 5c]
 - **L13-05 · Explain:** When is the linear-attention grouping more efficient than pairwise attention, and why? [Practice 5d]
-- **L13-06 · Calculate:** For two small supplied choices of n and d, compare n-squared-d work with n-d-squared work. [Practice 5d]
+- **L13-06 · Calculate:** Compare $n^2d$ and $nd^2$ for the supplied choices of $n$ and $d$. [Practice 5d]
 - **L13-07 · Explain:** Why can ordinary softmax attention not be made equivalent just by moving parentheses?
 - **L13-08 · Explain:** What does compressing key/value information into a summary gain, and what retrieval detail can it lose? [Practice 5d]
 - **L13-09 · Recall:** How do sparse attention and low-rank attention reduce work in different ways?
@@ -133,7 +133,7 @@ Types: **Recall** for terminology or a short fact; **Explain** for a causal expl
 - **L14-03 · Apply:** Classify full fine-tuning, LoRA, prompting, RAG, ICL, soft prompting, distillation, and RLHF by required access and what is updated. [Practice 6c]
 - **L14-04 · Explain:** How does supervised fine-tuning adapt a pretrained model to a new task?
 - **L14-05 · Explain:** What is catastrophic forgetting, and how can replay or regularization help?
-- **L14-06 · Recall:** Explain LoRA's W plus BA update: what stays frozen, and what is trained? [Practice 6b]
+- **L14-06 · Recall:** Explain the LoRA update $W\prime=W+BA$: what stays frozen, and what is trained? [Practice 6b]
 - **L14-07 · Calculate:** Given the original weight shape and adapter rank, find A/B shapes and trainable parameter counts. [Practice 6b]
 - **L14-08 · Explain:** Why does initializing one adapter factor to zero preserve the initial base-model output?
 - **L14-09 · Explain:** Which training and per-task storage costs can LoRA reduce, and which base-model costs remain? [Practice 6b]

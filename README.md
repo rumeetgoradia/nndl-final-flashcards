@@ -35,3 +35,9 @@ The repository uses `main` and serves its root directly, without a build. In Pag
 Coverage was audited against all 32 practice subparts, the official solutions, and the guided study discussion. The six added cards target cached decoding cost, GAN expectation interpretation, receptive-field tracing, repeated-input VAE sampling, overcomplete sparse codes, and feature intervention.
 
 Course source PDFs are intentionally not bundled. References identify the lecture or practice question; the cards themselves contain the setup needed to study.
+
+## Card text and images
+
+Every authored card field (question, setup, hint, answer, steps, and context) uses the same renderer. It supports inline LaTeX with `$...$` or `\(...\)`, display math with `$$...$$` or `\[...\]`, paragraphs, line breaks, **bold**, *italic*, inline code, flat bullet/numbered lists, links, and Markdown images with alt text. Raw HTML is treated as text.
+
+Use `![Description](assets/diagram.svg)` for a bundled image; ordinary HTTP(S) image URLs are also supported. Images scale to the card width and show an alt-text fallback if loading fails. Existing code-rendered architecture diagrams continue to work. Inline formulas align to the surrounding text baseline; long display equations scroll within their own area on narrow screens. Native jump-menu labels use a plain-text version of the same content.
